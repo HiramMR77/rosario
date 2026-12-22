@@ -119,9 +119,6 @@ select option{background:var(--bg);color:var(--ink)}
 .tam button{min-height:48px;min-width:64px;border:1.5px solid var(--line);border-radius:10px;background:transparent;font-weight:700;font-size:20px}
 .muestra{font-family:var(--ft);font-size:calc(19px*var(--fs));line-height:1.36;height:5.4em;overflow:hidden;margin:0 0 12px!important;color:var(--ink)!important}
 .skin.letra b{font-family:var(--fh);font-size:24px}.skin.letra i{display:block;font-family:var(--ft);font-size:16px;line-height:1.25;margin:2px 0 4px}
-.skin.fondo{position:relative;overflow:hidden;min-height:104px;background:radial-gradient(ellipse at 50% 25%,var(--glow),var(--bg) 75%);color:var(--ink)}
-.skin.fondo svg{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:.9}
-.skin.fondo b,.skin.fondo span{position:relative;text-shadow:0 1px 4px var(--bg)}
 .skin.on{border-color:var(--rule);box-shadow:inset 0 0 0 1.5px var(--rule)}
 .skin{border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:10px 12px 12px;text-align:left;min-height:44px}
 .skin svg{display:block;width:100%;height:40px}
@@ -223,11 +220,11 @@ select option{background:var(--bg);color:var(--ink)}
 /* ===== Cristal ===== */
 [data-style]{--hi:rgba(255,255,255,.62);--hi2:rgba(255,255,255,.3);--sheen:rgba(255,255,255,.17);--tint:color-mix(in srgb,var(--bg) 46%,transparent);--tint2:color-mix(in srgb,var(--bg) 70%,transparent);--bf:blur(13px) saturate(1.7) brightness(.86);--line:color-mix(in srgb,var(--ink) 20%,transparent);--sub:rgba(255,255,255,.07);--drop:rgba(0,0,0,.42)}
 [data-style][data-style=clasico],[data-style][data-style=pascua]{--hi:light-dark(#fff,rgba(255,255,255,.62));--hi2:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.3));--sheen:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.17));--sub:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.07));--drop:light-dark(rgba(70,60,40,.28),rgba(0,0,0,.42));--bf:blur(13px) saturate(1.6)}
-.card,.box,.ib,.chips,.bar button,.pop,.cont,#skinDlg>div,#dlg>div{border:0;background:linear-gradient(135deg,var(--sheen),transparent 38%,transparent 66%,color-mix(in srgb,var(--sheen) 55%,transparent)),var(--tint);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:inset 1.4px 1.4px 1px -.6px var(--hi),inset -1.4px -1.4px 1px -.6px var(--hi2),inset 0 0 0 .6px var(--sub),inset 0 0 18px var(--sub),0 12px 28px -12px var(--drop)}
-.pop,#skinDlg>div,#dlg>div{background:linear-gradient(135deg,var(--sheen),transparent 34%),var(--tint2);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
+.card,.box,.ib,.chips,.bar button,.pop,.cont,#prep>div,#skinDlg>div,#dlg>div{border:0;background:linear-gradient(135deg,var(--sheen),transparent 38%,transparent 66%,color-mix(in srgb,var(--sheen) 55%,transparent)),var(--tint);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:inset 1.4px 1.4px 1px -.6px var(--hi),inset -1.4px -1.4px 1px -.6px var(--hi2),inset 0 0 0 .6px var(--sub),inset 0 0 18px var(--sub),0 12px 28px -12px var(--drop)}
+.pop,#prep>div,#skinDlg>div,#dlg>div{background:linear-gradient(135deg,var(--sheen),transparent 34%),var(--tint2);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
 .card{border-radius:26px;position:relative}
 .box{border-radius:28px}.cont{border-radius:24px}.pop{border-radius:24px}.pop button{border-radius:17px}
-#skinDlg>div,#dlg>div{border-radius:32px}
+#prep>div,#skinDlg>div,#dlg>div{border-radius:32px}
 .dlg{background:rgba(0,0,0,.34)}
 #full{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
 .ib,.bar .back,.bar .next,.big,.ghost,.cont button,.dlg .row button{border-radius:999px}
@@ -246,6 +243,15 @@ select option{background:var(--bg);color:var(--ink)}
 .skin.on,.pick.today{box-shadow:inset 0 0 0 2px var(--rule),inset 2.6px 2.6px 1px -1px var(--hi)}
 .ghost,.tam button,input[type=text],select{border:0;background:var(--sub);box-shadow:inset 1px 1px 1px -.5px var(--hi2),inset 0 0 0 .8px var(--line)}
 input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA button{border-radius:999px}#popA button{border:0;background:var(--sub);box-shadow:inset 1px 1px 1px -.5px var(--hi2),inset 0 0 0 .8px var(--line)}
+#prep{place-items:end center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+#prep>div{max-width:560px;padding:22px 20px 14px;overscroll-behavior:contain}
+#prep h4{margin:11px 0 6px;font-weight:700;font-size:18px;color:var(--rule)}#prep .note{margin:0}#prep .tog{margin:0;min-height:44px;line-height:1.25}
+.fila{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
+.fila::-webkit-scrollbar{display:none}.fila .skin{flex:0 0 132px;scroll-snap-align:start;padding:8px 12px 10px}.fila .skin span{display:none}.fila .skin svg{height:32px}.fila .skin b{margin:0;line-height:1.15}.fila .skin.letra i{font-size:15px;margin:3px 0 0}
+#prep .tam{margin:10px 0 0}
+#prep .row{position:sticky;bottom:-4px;margin:12px 0 0;flex-wrap:nowrap;z-index:2}#prep .row .ok{flex:1;min-height:56px;font-size:19px;background-color:var(--acc)}#prep .row .ghost{background:var(--tint2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media(min-width:700px){#prep{place-items:center}}
+.tabs{grid-template-columns:repeat(2,1fr)!important}
 #skinDlg .row{background:none;pointer-events:none;bottom:-10px;margin:14px 0 0;padding:0}#skinDlg .row button{pointer-events:auto;min-width:120px;background-color:var(--acc)}
 /* Al tocar, el cristal cede un poco */
 .ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button{transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .2s}
@@ -284,11 +290,6 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
   <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9h76M104 9h76" stroke="currentColor" stroke-width="1"/><path d="M90 0v18M84 6h12" stroke="currentColor" stroke-width="1.6"/></svg>
   <section class="more">
    <h2>Otras formas de rezar</h2>
-   <div class="box wide">
-    <h3>Ponlo a tu gusto</h3>
-    <p>Elige el rosario, la letra y el fondo. Tu elección se guarda.</p>
-    <div id="looks"></div>
-   </div>
    <div class="grid">
     <div class="box df">
      <h3>Por un difunto</h3>
@@ -306,14 +307,6 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
      <p>Toca un conjunto para empezar con él.</p>
      <div class="picks" id="picks"></div>
     </div>
-    <div class="box">
-     <h3>Ajustes</h3>
-     <label class="f" for="intent">Intención (opcional)</label>
-     <input type="text" id="intent" placeholder="¿Por quién o por qué lo ofreces?" autocomplete="off">
-     <label class="tog"><input type="checkbox" id="oc" checked><span>Acto de contrición<small>Al inicio, después de la señal de la cruz</small></span></label>
-     <label class="tog"><input type="checkbox" id="ol" checked><span>Letanías lauretanas<small>Después de la Salve</small></span></label>
-     <label class="tog"><input type="checkbox" id="op"><span>Por las intenciones del Papa<small>Padre Nuestro, Avemaría y Gloria al final</small></span></label>
-    </div>
    </div>
   </section>
  </div>
@@ -327,7 +320,7 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
   <button class="ib" id="moreBtn" type="button" aria-label="Más opciones" aria-expanded="false" aria-controls="popM">⋯</button>
   <div id="ptitle">Misterios</div>
   <div class="pop" id="popA" hidden><button id="fsm" type="button" aria-label="Letra más chica">A−</button><button id="fsp" type="button" aria-label="Letra más grande">A+</button><button id="letraBtn" type="button">Estilo</button></div>
-  <div class="pop" id="popM" hidden><button id="skinBtn" type="button">Rosario, letra y fondo</button><button id="reset" type="button">Reiniciar</button></div>
+  <div class="pop" id="popM" hidden><button id="skinBtn" type="button">Rosario y letra</button><button id="animBtn" type="button"></button><button id="reset" type="button">Reiniciar</button></div>
  </div>
  <div class="ros" id="ros" title="Toca el rosario para avanzar">
   <div id="rosSvg"></div>
@@ -365,9 +358,28 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
  <div><h3 id="fullT"></h3><div id="fullSvg"></div><p>Toca para regresar</p></div>
 </div>
 
+<div class="dlg" id="prep" hidden role="dialog" aria-modal="true" aria-labelledby="prepT">
+ <div>
+  <h3 id="prepT">Prepara tu rosario</h3>
+  <p class="note" id="prepSub"></p>
+  <h4>Tu rosario</h4>
+  <div class="fila" id="prepRos"></div>
+  <h4>Tipo de letra</h4>
+  <div class="fila" id="prepLet"></div>
+  <div class="tam"><button type="button" data-fs="-1" aria-label="Letra más chica">A−</button><span class="pct"></span><button type="button" data-fs="1" aria-label="Letra más grande">A+</button></div>
+  <h4>¿Qué quieres rezar?</h4>
+  <label class="tog"><input type="checkbox" id="oc" checked><span>Acto de contrición<small>Al inicio, después de la señal de la cruz</small></span></label>
+  <label class="tog"><input type="checkbox" id="ol" checked><span>Letanías lauretanas<small>Después de la Salve</small></span></label>
+  <label class="tog"><input type="checkbox" id="op"><span>Por las intenciones del Papa<small>Padre Nuestro, Avemaría y Gloria al final</small></span></label>
+  <label class="f" for="intent">Intención (opcional)</label>
+  <input type="text" id="intent" placeholder="¿Por quién o por qué lo ofreces?" autocomplete="off">
+  <div class="row"><button class="ghost" id="prepNo" type="button">Cancelar</button><button class="ok" id="prepGo" type="button">Comenzar a rezar</button></div>
+ </div>
+</div>
+
 <div class="dlg" id="skinDlg" hidden role="dialog" aria-modal="true" aria-labelledby="skinT">
  <div style="max-width:520px">
-  <h3 id="skinT">Ponlo a tu gusto</h3>
+  <h3 id="skinT">Rosario y letra</h3>
   <div id="looks2"></div>
   <div class="row"><button class="ok" id="skinOk" type="button">Listo</button></div>
  </div>
@@ -469,13 +481,13 @@ const today=()=>{const n=new Date();return D(n.getFullYear(),n.getMonth(),n.getD
 const dayKey=t=>`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;
 
 /* Estado */
-const DEF={mode:'dia',set:'',style:'auto',contri:true,lit:true,papa:false,dname:'',dg:'el',dset:'hoy',intent:'',fs:1,skin:'madera',font:'clasica',anim:true};
+const DEF={mode:'dia',set:'',contri:true,lit:true,papa:false,dname:'',dg:'el',dset:'hoy',intent:'',fs:1,skin:'madera',font:'clasica',anim:true,bg:'',bag:[]};
 let st={screen:'start',cfg:{...DEF},step:0,day:'',S:null};
 let steps=[];
 let T=today(),SEA=season(T),SET_HOY=DAYSET[T.getDay()],lastAct=Date.now();
 function newDay(){const n=today();if(same(n,T))return false;T=n;SEA=season(T);SET_HOY=DAYSET[T.getDay()];applyStyle();return true}
 /* Si cambió el día: actualiza el inicio; un rosario en curso solo se cierra si lleva horas sin moverse */
-function checkDay(){if(!newDay())return;if(st.screen==='pray'&&Date.now()-lastAct<3*36e5){save();return}st.S=null;['dlg','skinDlg','full'].forEach(x=>$('#'+x).hidden=true);closePops();show('start')}
+function checkDay(){if(!newDay())return;if(st.screen==='pray'&&Date.now()-lastAct<3*36e5){save();return}st.S=null;['dlg','skinDlg','full','prep'].forEach(x=>$('#'+x).hidden=true);closePops();show('start')}
 
 function dale(c){
  const nm=c.dname.trim(),p={el:'él',ella:'ella',ellos:'ellos'}[c.dg]||'él';
@@ -670,8 +682,15 @@ function art(style){
 const fmtDate=t=>`${DIAS[t.getDay()]} ${t.getDate()} de ${MESES[t.getMonth()]}`;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const FONTS={clasica:['Clásica','Como libro antiguo'],solemne:['Solemne','Romana y elegante'],cursiva:['Cursiva','Como escrita a mano'],misal:['Misal antiguo','Gótica de libro viejo'],facil:['Lectura fácil','Clara y muy legible']};
-const FONDOS={adviento:'Adviento',navidad:'Navidad',cuaresma:'Cuaresma',santa:'Semana Santa',pascua:'Pascua',pentecostes:'Pentecostés',ordinario:'Tiempo ordinario',mariano:'Mariano',guadalupe:'Guadalupano',difuntos:'Fieles Difuntos',clasico:'Clásico'};
-function styleNow(){return st.cfg.style!=='auto'?st.cfg.style:st.screen==='pray'&&st.cfg.mode==='difunto'?'difuntos':autoStyle(SEA,T)}
+const FONDOS=['adviento','navidad','cuaresma','santa','pascua','pentecostes','ordinario','mariano','guadalupe','clasico'];
+/* El inicio sigue el tiempo litúrgico; cada rosario estrena fondo y el de difuntos usa siempre el suyo */
+function styleNow(){return st.screen==='start'?autoStyle(SEA,T):st.cfg.mode==='difunto'?'difuntos':FONDOS.includes(st.cfg.bg)?st.cfg.bg:autoStyle(SEA,T)}
+/* Reparte los fondos al azar sin repetir hasta que hayan salido todos */
+function otroFondo(){
+ const c=st.cfg;let b=(Array.isArray(c.bag)?c.bag:[]).filter(x=>FONDOS.includes(x));
+ if(!b.length){b=[...FONDOS];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b[0]===c.bg)b.push(b.shift())}
+ c.bg=b.shift();c.bag=b;
+}
 /* Paisaje de cada tiempo */
 const V='var(--rule)',G1='var(--g1)',G2='var(--g2)';
 const lomas=(a='M0 170V112Q60 84 130 102T270 94T400 106V170Z')=>`<path d="${a}" fill="${G1}"/>`,frente=`<path d="M0 170V140Q90 120 190 137T400 129V170Z" fill="${G2}"/>`;
@@ -719,38 +738,45 @@ function applyStyle(){
  R.dataset.font=FONTS[st.cfg.font]?st.cfg.font:'clasica';R.style.setProperty('--fs',st.cfg.fs);
  drawBg(v);$('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
 }
-/* Panel para personalizar: rosario, letra y fondo */
+/* Opciones de rosario y letra: en la ventana de preparación y durante el rezo */
 let tab='rosario';
-function drawSkins(){
- const c=st.cfg,on=(k,a,b)=>`type="button" data-${k}="${a}" aria-pressed="${a===b}"`,cl=(x,a,b)=>`class="skin ${x}${a===b?' on':''}"`,au=autoStyle(SEA,T);
- const body={
-  rosario:()=>`<div class="skins">${Object.keys(SKINS).map(k=>`<button ${cl('',k,c.skin)} ${on('skin',k,c.skin)}>${strand(k)}<b>${SKINS[k].n}</b><span>${SKINS[k].d}</span></button>`).join('')}</div>`,
-  letra:()=>`<div class="tam"><button type="button" data-fs="-1" aria-label="Letra más chica">A−</button><span>Tamaño: ${Math.round(c.fs*100)}%</span><button type="button" data-fs="1" aria-label="Letra más grande">A+</button></div><p class="muestra">Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres.</p><div class="skins">${Object.entries(FONTS).map(([k,[n,d]])=>`<button ${cl('letra',k,c.font)} ${on('fuente',k,c.font)} data-font="${k}"><b>${n}</b><i>Dios te salve, María</i><span>${d}</span></button>`).join('')}</div>`,
-  fondo:()=>`<label class="tog"><input type="checkbox" data-anim ${c.anim?'checked':''}><span>Fondo con movimiento<small>Nieve, pétalos, hojas o luces según el tiempo</small></span></label><div class="skins">${[['auto','Automático','Cambia solo. Hoy: '+FONDOS[au]],...Object.entries(FONDOS).map(([k,n])=>[k,n,k===au?'El de hoy':''])].map(([k,n,d])=>{const v=k==='auto'?au:k;return`<button ${cl('fondo',k,c.style)} ${on('fondo',k,c.style)} data-style="${v}"><svg viewBox="0 0 400 170" aria-hidden="true">${SUELO[v]()}</svg><b>${n}</b><span>${d}</span></button>`}).join('')}</div>`
- }[tab]();
- const h=`<div class="tabs" role="tablist">${[['rosario','Rosario'],['letra','Letra'],['fondo','Fondo']].map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>${body}`;
- for(const id of['#looks','#looks2']){
-  const e=$(id),a=document.activeElement,f=e.contains(a)&&['tab','skin','fuente','fondo','fs'].find(k=>k in a.dataset),val=f&&a.dataset[f],an=e.contains(a)&&'anim'in a.dataset;
-  e.innerHTML=id==='#looks2'&&$('#skinDlg').hidden||id==='#looks'&&st.screen!=='start'?'':h;
-  const z=f?e.querySelector(`[data-${f}="${val}"]`):an?e.querySelector('[data-anim]'):null;z&&z.focus({preventScroll:true});
- }
+const tilesRos=()=>Object.keys(SKINS).map(k=>`<button type="button" class="skin" data-skin="${k}">${strand(k)}<b>${SKINS[k].n}</b><span>${SKINS[k].d}</span></button>`).join('');
+const tilesLet=()=>Object.entries(FONTS).map(([k,[n,d]])=>`<button type="button" class="skin letra" data-fuente="${k}" data-font="${k}"><b>${n}</b><i>Dios te salve, María</i><span>${d}</span></button>`).join('');
+function markLooks(){
+ const c=st.cfg;
+ for(const b of document.querySelectorAll('[data-skin],[data-fuente]')){const on=b.dataset.skin?b.dataset.skin===c.skin:b.dataset.fuente===c.font;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+ for(const e of document.querySelectorAll('.pct'))e.textContent=`Tamaño: ${Math.round(c.fs*100)}%`;
+ $('#animBtn').textContent=c.anim?'Quitar movimiento del fondo':'Poner movimiento al fondo';
 }
-function setSize(d){st.cfg.fs=Math.max(.8,Math.min(1.5,+(st.cfg.fs+d*.1).toFixed(1)));applyStyle();save()}
+function drawLooks(){
+ $('#looks2').innerHTML=`<div class="tabs" role="tablist">${[['rosario','Rosario'],['letra','Letra']].map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`+(tab==='rosario'?`<div class="skins">${tilesRos()}</div>`:`<div class="tam"><button type="button" data-fs="-1" aria-label="Letra más chica">A−</button><span class="pct"></span><button type="button" data-fs="1" aria-label="Letra más grande">A+</button></div><p class="muestra">Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres.</p><div class="skins">${tilesLet()}</div>`);
+ markLooks();
+}
+function setSize(d){st.cfg.fs=Math.max(.8,Math.min(1.5,+(st.cfg.fs+d*.1).toFixed(1)));applyStyle();markLooks();save()}
 function onLook(e){
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab){tab=d.tab;drawSkins()}
+ if(d.tab){tab=d.tab;drawLooks();$(`#looks2 [data-tab=${tab}]`).focus({preventScroll:true})}
  else if(d.skin)setSkin(d.skin);
- else if(d.fs){setSize(+d.fs);drawSkins()}
- else if(d.fuente){st.cfg.font=d.fuente;applyStyle();drawSkins();save()}
- else if(d.fondo){st.cfg.style=d.fondo;applyStyle();drawSkins();if(st.screen==='start')$('#pic').innerHTML=rosSVG('')+art(styleNow());save()}
+ else if(d.fs)setSize(+d.fs);
+ else if(d.fuente){st.cfg.font=d.fuente;applyStyle();markLooks();save()}
 }
-function openLooks(t){closePops();tab=t;$('#skinDlg').hidden=false;drawSkins();$('#skinDlg>div').scrollTop=0;$('#skinOk').focus({preventScroll:true})}
-const closeLooks=()=>{$('#skinDlg').hidden=true;drawSkins()};
+function openLooks(t){closePops();tab=t;$('#skinDlg').hidden=false;drawLooks();$('#skinDlg>div').scrollTop=0;$('#skinOk').focus({preventScroll:true})}
+const closeLooks=()=>{$('#skinDlg').hidden=true;$('#looks2').innerHTML=''};
+/* Antes de rezar: rosario, letra y oraciones */
+let pend=null;
+function ask(mode,set,from){
+ pend={mode,set,from};const n=$('#dname').value.trim();
+ $('#prepSub').textContent=`Misterios ${SETS[set].n}${mode==='difunto'?', por '+(n||'un difunto'):''}`;
+ $('#prepRos').innerHTML=tilesRos();$('#prepLet').innerHTML=tilesLet();markLooks();
+ $('#prep').hidden=false;$('#prep>div').scrollTop=0;
+ for(const f of['#prepRos','#prepLet']){const e=$(f),o=e.querySelector('.on');if(o)e.scrollLeft=o.offsetLeft-e.offsetLeft-20}
+ $('#prepGo').focus({preventScroll:true});
+}
+function closePrep(){$('#prep').hidden=true;pend&&pend.from&&pend.from.focus({preventScroll:true})}
 /* Apariencia elegida ahora, aunque el rosario a medias se haya guardado con otra */
-const conAspecto=c=>({...DEF,...c,skin:st.cfg.skin,font:st.cfg.font,style:st.cfg.style,fs:st.cfg.fs,anim:st.cfg.anim});
-function setSkin(k){if(!SKINS[k])return;st.cfg.skin=k;drawSkins();$('#pic').innerHTML=rosSVG('')+art(styleNow());if(steps.length&&st.screen==='pray'){world=false;draw()}else save()}
+const conAspecto=c=>({...DEF,...c,skin:st.cfg.skin,font:st.cfg.font,fs:st.cfg.fs,anim:st.cfg.anim,bag:st.cfg.bag});
+function setSkin(k){if(!SKINS[k])return;st.cfg.skin=k;markLooks();$('#pic').innerHTML=rosSVG('')+art(styleNow());if(steps.length&&st.screen==='pray'){world=false;draw()}else save()}
 function drawStart(){
- drawSkins();
  const set=SETS[SET_HOY];
  $('#season').textContent=`${cap(fmtDate(T))}, ${SEA.w?`${['primera','segunda','tercera','cuarta'][SEA.w-1]} semana de Adviento`:SEA.n.charAt(0).toLowerCase()+SEA.n.slice(1)}.`;
  $('#todayline').innerHTML=`Hoy tocan los <b>Misterios ${set.n}</b>`;
@@ -770,7 +796,7 @@ function drawStart(){
 function readForm(){const c=st.cfg;c.contri=$('#oc').checked;c.lit=$('#ol').checked;c.papa=$('#op').checked;c.dname=$('#dname').value.slice(0,60);c.dg=$('#dg').value;c.dset=$('#dset').value;c.intent=$('#intent').value.slice(0,140)}
 function show(scr){if(scr==='start')newDay();st.screen=scr;['start','pray','done'].forEach(x=>$('#'+x).hidden=x!==scr);document.body.classList.toggle('lock',scr==='pray');delete document.body.dataset.m;applyStyle();if(scr==='start')drawStart();save()}
 function begin(mode,set){
- readForm();st.cfg.mode=mode;st.cfg.set=set;st.step=0;
+ readForm();st.cfg.mode=mode;st.cfg.set=set;st.step=0;if(mode!=='difunto')otroFondo();
  steps=build(st.cfg);
  resetCam();drawMini();drawChips();show('pray');draw();
 }
@@ -828,12 +854,16 @@ let latest=null;
 window.claude?.hot?.snapshot?.(()=>latest);
 
 /* Eventos */
-$('#go').onclick=()=>begin('dia',SET_HOY);
-$('#godf').onclick=()=>{readForm();begin('difunto',st.cfg.dset==='hoy'?SET_HOY:st.cfg.dset)};
-$('#picks').onclick=e=>{const b=e.target.closest('.pick');if(b)begin('dia',b.dataset.set)};
+$('#go').onclick=()=>ask('dia',SET_HOY,$('#go'));
+$('#prepGo').onclick=()=>{$('#prep').hidden=true;begin(pend.mode,pend.set)};
+$('#prepNo').onclick=closePrep;
+$('#prep').onclick=e=>{if(e.target.id==='prep')closePrep();else onLook(e)};
+$('#godf').onclick=()=>{readForm();ask('difunto',st.cfg.dset==='hoy'?SET_HOY:st.cfg.dset,$('#godf'))};
+$('#picks').onclick=e=>{const b=e.target.closest('.pick');if(b)ask('dia',b.dataset.set,b)};
 $('#contBtn').onclick=()=>{const S=st.S;st.cfg=conAspecto(S.cfg);steps=build(st.cfg);st.step=Math.min(S.step,steps.length-1);resetCam();drawMini();drawChips();show('pray');draw()};
 for(const id of['oc','ol','op','dname','dg','dset','intent'])$('#'+id).addEventListener('change',()=>{readForm();save()});
-for(const id of['#looks','#looks2']){$(id).onclick=onLook;$(id).onchange=e=>{if('anim'in e.target.dataset){st.cfg.anim=e.target.checked;applyStyle();save()}}}
+$('#looks2').onclick=onLook;
+$('#animBtn').onclick=()=>{closePops();st.cfg.anim=!st.cfg.anim;applyStyle();markLooks();save()};
 $('#skinBtn').onclick=()=>openLooks('rosario');
 $('#letraBtn').onclick=()=>openLooks('letra');
 $('#skinOk').onclick=closeLooks;
@@ -861,6 +891,7 @@ $('#reset').onclick=()=>{closePops();$('#dlg').hidden=false;$('#dlgYes').focus()
 $('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlgYes').onclick=()=>{$('#dlg').hidden=true;go(0)};
 document.addEventListener('keydown',e=>{
+ if(!$('#prep').hidden){if(e.key==='Escape')closePrep();return}
  if(!$('#full').hidden){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();closeFull()}return}
  if(e.key==='Escape'&&closePops())return;
  if(!$('#skinDlg').hidden){if(e.key==='Escape')closeLooks();return}
@@ -875,7 +906,7 @@ function start(d){
  let data=d&&d.cfg?d:null;
  if(!data){try{data=JSON.parse(localStorage.getItem('rosario.v1')||'null')}catch(e){data=null}}
  if(data){st.cfg={...DEF,...data.cfg};st.S=data.S||null}
- applyStyle();
+ applyStyle();markLooks();
  if(data&&data.screen==='pray'&&st.S&&st.S.day===dayKey(T)){st.cfg=conAspecto(st.S.cfg);steps=build(st.cfg);st.step=Math.min(st.S.step,steps.length-1);resetCam();drawMini();drawChips();show('pray');draw()}
  else show('start');
 }

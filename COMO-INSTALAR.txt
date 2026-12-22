@@ -1,0 +1,21 @@
+SANTO ROSARIO: cómo tenerlo como app en tu celular
+
+1. Sube la carpeta a GitHub Pages (gratis)
+   - Entra a github.com y crea una cuenta si no tienes.
+   - Toca "New repository". Ponle de nombre: rosario. Déjalo en "Public" y créalo.
+   - Toca "uploading an existing file" y arrastra TODOS los archivos de esta carpeta
+     (index.html, manifest.webmanifest, sw.js y los tres .png). Luego "Commit changes".
+   - Ve a Settings > Pages. En "Branch" elige "main" y "/ (root)", y toca Save.
+   - Espera uno o dos minutos. Tu app queda en:
+     https://TU-USUARIO.github.io/rosario/
+
+2. Instálala en el celular
+   - iPhone: abre esa dirección en Safari, toca Compartir y luego
+     "Agregar a pantalla de inicio".
+   - Android: ábrela en Chrome, toca los tres puntos y luego
+     "Instalar app" o "Agregar a pantalla principal".
+
+3. Ábrela una vez con internet. Después funciona sin conexión.
+
+Nota: el repositorio público lo puede ver cualquiera que tenga la dirección.
+La app no guarda nada tuyo en GitHub; tu avance se queda solo en tu celular.

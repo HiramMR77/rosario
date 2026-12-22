@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3b38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Rosario">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Santo Rosario</title>
+<meta name="claude:search" content="Rosario católico interactivo en español que al abrir muestra los misterios que tocan según el día y el tiempo litúrgico. Se reza tocando las cuentas de un rosario dibujado, con el texto completo de cada oración y varios estilos de rosario (madera, perlas con rubí, cristal, plata, cuarzo rosa), contadores de Padres Nuestros, Avemarías y Glorias, Salve y Letanías lauretanas. Las cuentas se dibujan como objetos reales con brillo y sombra sobre un fondo con textura. Incluye rosario por un difunto, elección de misterios y estilos de Adviento, Navidad, Cuaresma, Pascua, Guadalupano y Tiempo ordinario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--fs:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 18%,var(--glow),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain,.09);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.stars::before{background:radial-gradient(ellipse 80% 60% at 50% 18%,var(--glow),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23e7c46a'%3E%3Cpath d='M30 20l2.2 6.3 6.3 2.2-6.3 2.2L30 37l-2.2-6.3-6.3-2.2 6.3-2.2z' opacity='.5'/%3E%3Cpath d='M150 60l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' opacity='.4'/%3E%3Cpath d='M90 140l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z' opacity='.45'/%3E%3Cpath d='M190 170l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z' opacity='.35'/%3E%3Cpath d='M60 200l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z' opacity='.3'/%3E%3C/g%3E%3C/svg%3E")}
+main,.dlg{position:relative;z-index:1}
+/* Paletas por tiempo litúrgico */
+body,body[data-style=clasico]{--bg:light-dark(#f7f8fb,#0e1830);--glow:light-dark(#ffffff,#1f3566);--ink:light-dark(#18213a,#eef2fa);--mut:light-dark(#525d78,#aab6d2);--panel:light-dark(#ffffff,#15224199);--rule:light-dark(#b38a2e,#d7b25a);--line:light-dark(#d8deea,#2d3d63);--acc:light-dark(#1f3f8f,#d7b25a);--accInk:light-dark(#ffffff,#0e1830);--grain:light-dark(.05,.1)}
+body[data-style=guadalupe]{--bg:#0b3b38;--glow:#16605a;--ink:#f6efdc;--mut:#bcd3c9;--panel:#0d4743cc;--rule:#d9b04f;--line:#2a6a63;--acc:#d9b04f;--accInk:#0b2e2b}
+body[data-style=navidad]{--bg:#4c0d18;--glow:#7d1d2c;--ink:#fbf1e2;--mut:#ecc9b7;--panel:#5d1220cc;--rule:#deb35a;--line:#7b2a37;--acc:#deb35a;--accInk:#3a0710}
+body[data-style=adviento]{--bg:#24163f;--glow:#432c70;--ink:#f6f1ff;--mut:#cbbfe6;--panel:#2f1d52cc;--rule:#e9a9c6;--line:#4a3876;--acc:#e9a9c6;--accInk:#24163f}
+body[data-style=cuaresma]{--bg:#29152f;--glow:#4a2753;--ink:#f6eef7;--mut:#d2c0d6;--panel:#36193ecc;--rule:#cfa964;--line:#523259;--acc:#cfa964;--accInk:#29152f}
+body[data-style=pascua]{--bg:light-dark(#fbfaf5,#1a1810);--glow:light-dark(#ffffff,#3a3420);--ink:light-dark(#2a2416,#f8f0dc);--mut:light-dark(#6c6146,#d4c8a6);--panel:light-dark(#ffffffd9,#26221799);--rule:light-dark(#b8892a,#e3bd5c);--line:light-dark(#e8dfc6,#3e3726);--acc:light-dark(#9c6f12,#e3bd5c);--accInk:light-dark(#ffffff,#1a1810);--grain:light-dark(.05,.1)}
+body[data-style=ordinario]{--bg:#10362a;--glow:#1f5a45;--ink:#eef6f0;--mut:#b6d3c3;--panel:#154434cc;--rule:#e6c66f;--line:#2b5d4b;--acc:#e6c66f;--accInk:#10362a}
+
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.005em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+
+/* Inicio */
+#start{padding-bottom:56px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:center;padding-top:14px}
+.pic{display:flex;justify-content:center;position:relative}
+.pic svg{width:100%;max-width:340px;height:auto;max-height:44vh}
+.hero h1{font-size:clamp(46px,7vw,76px)}
+.when{font-size:19px;color:var(--mut);margin:10px 0 2px}
+.today{font-family:"IM Fell English",Georgia,serif;font-size:clamp(25px,3.2vw,32px);margin:14px 0 2px;line-height:1.15}
+.note{color:var(--mut);margin:6px 0;font-size:17px}
+ol.mys{margin:12px 0 22px;padding:0;list-style:none;counter-reset:m;font-family:Alegreya,Georgia,serif;font-size:18px}
+ol.mys li{counter-increment:m;display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:5px 0;border-bottom:1px solid var(--line)}
+ol.mys li::before{content:counter(m);font-family:"IM Fell English",serif;color:var(--rule);font-size:20px;line-height:1.3}
+.big{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:58px;border:0;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:19px;padding:12px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -12px rgba(0,0,0,.7)}
+.big:active{transform:translateY(1px)}
+.ghost{min-height:46px;border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:8px 16px;font-weight:700}
+.cont{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;margin:0 0 14px;max-width:420px}
+.cont p{margin:0;flex:1 1 200px;font-size:16px}
+.cont button{min-height:44px;border:0;border-radius:10px;background:var(--acc);color:var(--accInk);font-weight:700;padding:8px 18px}
+.orn{display:block;width:180px;height:18px;margin:44px auto 22px;color:var(--rule)}
+section.more h2{font-size:38px;text-align:center;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.box{background:var(--panel);border-radius:10px;padding:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.box h3{font-size:28px;margin-bottom:6px}
+.box p{margin:0 0 12px;color:var(--mut);font-size:16px}
+.box.wide{margin-bottom:18px}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+input[type=text],select{width:100%;min-height:46px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:8px 12px}
+select option{background:var(--bg);color:var(--ink)}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{min-height:66px;border:1.5px solid var(--line);border-radius:10px;background:transparent;text-align:left;padding:8px 12px;line-height:1.2}
+.pick b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:21px}
+.pick span{font-size:14px;color:var(--mut)}
+.pick.today{border-color:var(--rule)}
+.tog{display:flex;align-items:center;gap:12px;min-height:46px;margin:4px 0;font-weight:700;font-size:16px}
+.tog input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.tog small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.df .big{margin-top:16px;max-width:none}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.skin{border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:10px 12px 12px;text-align:left;min-height:44px}
+.skin svg{display:block;width:100%;height:40px}
+.skin b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:20px;margin-top:4px}
+.skin span{font-size:14px;color:var(--mut)}
+.skin.on{border-color:var(--rule);box-shadow:inset 0 0 0 1.5px var(--rule)}
+
+/* Rezo */
+#pray{height:100%;display:grid;grid-template-rows:auto minmax(0,31vh) minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ros" "card" "chips" "bar"}
+.ptop{grid-area:top;display:flex;align-items:center;gap:8px;padding:10px max(14px,3vw) 2px}
+.ptop .t{flex:1;line-height:1.15}
+.ptop .t b{display:block;font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:23px}
+.ptop .t span{font-size:14px;color:var(--mut)}
+.ib{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:10px;font-weight:700;padding:0 10px}
+.ros{grid-area:ros;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ros svg{height:100%;width:100%;max-width:440px;min-height:0;flex:1}
+.cnt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-size:15px;color:var(--mut);padding:2px 0 0}
+.cnt b{color:var(--ink);font-weight:700}
+.card{grid-area:card;overflow:auto;margin:8px max(12px,2vw) 0;background:var(--panel);border-radius:8px;padding:20px clamp(18px,3.4vw,34px) 22px;box-shadow:inset 0 0 0 1px var(--rule),inset 0 0 0 5px transparent,inset 0 0 0 6px color-mix(in srgb,var(--rule) 45%,transparent),0 20px 40px -24px rgba(0,0,0,.6);-webkit-overflow-scrolling:touch}
+.sec{font-size:15px;color:var(--rule);margin:0 0 4px;font-weight:700}
+.card h2{font-size:calc(36px*var(--fs));margin-bottom:12px}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 14px}
+.prog i{display:block;height:100%;background:var(--rule);transition:width .25s}
+.txt{font-family:Alegreya,Georgia,serif;font-size:calc(clamp(20px,2.2vw,23px)*var(--fs));line-height:1.65;max-width:38em}
+.txt p{margin:0 0 .7em}
+.who{display:block;font-family:"Alegreya Sans",sans-serif;font-size:14px;font-weight:700;color:var(--mut)}
+.resp{font-style:italic}
+.extra{font-family:"Alegreya Sans",sans-serif;font-size:calc(16px*var(--fs));color:var(--mut);margin:0 0 12px}
+.mist{font-size:calc(clamp(30px,3.8vw,38px)*var(--fs));font-family:"IM Fell English",Georgia,serif;line-height:1.12;margin:2px 0 10px}
+.cit{font-style:italic;color:var(--mut)}
+.lit{list-style:none;margin:0;padding:0}
+.lit li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.lit li:last-child{border:0}
+.lit .r{color:var(--mut);font-style:italic}
+@media(max-width:520px){.lit li{grid-template-columns:minmax(0,1fr)}.lit .r{padding-left:1em}}
+.chips{grid-area:chips;display:flex;gap:6px;overflow-x:auto;padding:10px max(12px,2vw) 2px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.chips button.on{border-color:var(--rule);color:var(--rule)}
+.bar{grid-area:bar;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px max(12px,2vw) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .back{min-height:60px;min-width:90px;border:1.5px solid var(--line);background:transparent;border-radius:14px;font-weight:700;font-size:17px}
+.bar .next{min-height:60px;border:0;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -12px rgba(0,0,0,.7)}
+.bar button:disabled{opacity:.35}
+@media(min-width:900px){
+ #pray{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "ros card" "ros chips" "bar bar"}
+ .ros{padding:10px 24px}
+ .card{margin:8px max(16px,3vw) 0 0}
+ .chips{padding-left:0}
+ .bar{max-width:760px;width:100%;justify-self:center}
+}
+/* Cuentas */
+.b{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.b.cur{transform:scale(1.28)}
+.b.bx.cur{transform:scale(1.06)}
+.b .rg{fill:none;stroke:var(--rule);stroke-width:1.4;opacity:0}
+.b.dn .rg{opacity:.95}
+.halo{transition:transform .25s}
+@keyframes pulse{50%{opacity:.35}}
+#halo{animation:pulse 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#halo{animation:none}.b,.halo,.prog i{transition:none}}
+/* Fin y diálogo */
+#done{min-height:100%;display:grid;place-items:center;text-align:center;padding:32px 16px}
+#done h1{font-size:clamp(44px,7vw,66px);margin:10px 0}
+#done p{font-size:19px;max-width:32em;margin:8px auto;font-family:Alegreya,serif}
+.tot{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin:24px 0 28px}
+.tot div{font-size:16px;color:var(--mut)}
+.tot b{display:block;font-size:52px;font-family:"IM Fell English",serif;font-weight:400;color:var(--rule);line-height:1}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg>div{background:var(--bg);color:var(--ink);border-radius:12px;padding:24px;max-width:380px;width:100%;box-shadow:inset 0 0 0 1px var(--rule)}
+.dlg h3{font-size:30px;margin-bottom:8px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dlg .row button{min-height:48px;border-radius:10px;padding:8px 18px;font-weight:700}
+.dlg .ok{border:0;background:var(--acc);color:var(--accInk)}
+[hidden]{display:none!important}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding-top:40px}.pic{order:2}.pic svg{max-height:70vh;max-width:420px}}
+</style>
+</head>
+<body data-style="clasico">
+
+<main id="start">
+ <div class="wrap">
+  <div class="hero">
+   <div class="pic" id="pic" aria-hidden="true"></div>
+   <div>
+    <h1>Santo Rosario</h1>
+    <p class="when" id="season"></p>
+    <p class="today" id="todayline">Hoy tocan los misterios del día</p>
+    <p class="note" id="special"></p>
+    <ol class="mys" id="mys"></ol>
+    <div class="cont" id="cont" hidden><p id="contTxt">Tienes un rosario a medias.</p><button id="contBtn" type="button">Continuar</button></div>
+    <button class="big" id="go" type="button">Rezar el rosario de hoy</button>
+    <p class="note" id="sunnote" hidden></p>
+   </div>
+  </div>
+
+  <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9h76M104 9h76" stroke="currentColor" stroke-width="1"/><path d="M90 0v18M84 6h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  <section class="more">
+   <h2>Otras formas de rezar</h2>
+   <div class="box wide">
+    <h3>Elige tu rosario</h3>
+    <p>Las cuentas grandes (Padre Nuestro y Gloria) van en otro color. Tu elección se guarda.</p>
+    <div class="skins" id="skins"></div>
+   </div>
+   <div class="grid">
+    <div class="box df">
+     <h3>Por un difunto</h3>
+     <p>Agrega el «Dale, Señor, el descanso eterno» después de cada misterio y una oración final por su alma.</p>
+     <label class="f" for="dname">Nombre (opcional)</label>
+     <input type="text" id="dname" placeholder="Por ejemplo: José" autocomplete="off">
+     <label class="f" for="dg">Rezamos por</label>
+     <select id="dg"><option value="el">Él</option><option value="ella">Ella</option><option value="ellos">Varias personas</option></select>
+     <label class="f" for="dset">Misterios</label>
+     <select id="dset"></select>
+     <button class="big" id="godf" type="button">Rezar por su eterno descanso</button>
+    </div>
+    <div class="box">
+     <h3>Elegir otros misterios</h3>
+     <p>Toca un conjunto para empezar con él.</p>
+     <div class="picks" id="picks"></div>
+    </div>
+    <div class="box">
+     <h3>Ajustes</h3>
+     <label class="f" for="style">Estilo</label>
+     <select id="style">
+      <option value="auto">Automático (según la fecha)</option>
+      <option value="navidad">Navidad</option>
+      <option value="adviento">Adviento</option>
+      <option value="cuaresma">Cuaresma</option>
+      <option value="pascua">Pascua</option>
+      <option value="ordinario">Tiempo ordinario</option>
+      <option value="guadalupe">Guadalupano</option>
+      <option value="clasico">Clásico</option>
+     </select>
+     <label class="f" for="intent">Intención (opcional)</label>
+     <input type="text" id="intent" placeholder="¿Por quién o por qué lo ofreces?" autocomplete="off">
+     <label class="tog"><input type="checkbox" id="oc" checked><span>Acto de contrición<small>Al inicio, después de la señal de la cruz</small></span></label>
+     <label class="tog"><input type="checkbox" id="ol" checked><span>Letanías lauretanas<small>Después de la Salve</small></span></label>
+     <label class="tog"><input type="checkbox" id="op"><span>Por las intenciones del Papa<small>Padre Nuestro, Avemaría y Gloria al final</small></span></label>
+    </div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<main id="pray" hidden>
+ <div class="ptop">
+  <button class="ib" id="menu" type="button" aria-label="Volver al inicio">‹</button>
+  <div class="t"><b id="ptitle">Misterios</b><span id="psub"></span></div>
+  <button class="ib" id="skinBtn" type="button" aria-label="Cambiar rosario">Rosario</button>
+  <button class="ib" id="fsm" type="button" aria-label="Letra más chica">A−</button>
+  <button class="ib" id="fsp" type="button" aria-label="Letra más grande">A+</button>
+  <button class="ib" id="reset" type="button" aria-label="Reiniciar">↺</button>
+ </div>
+ <div class="ros" id="ros" title="Toca el rosario para avanzar">
+  <div id="rosSvg" style="flex:1;min-height:0;width:100%;display:flex;justify-content:center"></div>
+ </div>
+ <article class="card" id="card" aria-live="polite">
+  <p class="sec" id="sec"></p>
+  <h2 id="st"></h2>
+  <div class="txt" id="txt"></div>
+ </article>
+ <nav class="chips" id="chips" aria-label="Ir a"></nav>
+ <div class="bar">
+  <button class="back" id="back" type="button">Atrás</button>
+  <button class="next" id="next" type="button">Siguiente</button>
+ </div>
+</main>
+
+<main id="done" hidden>
+ <div>
+  <div id="donePic" aria-hidden="true"></div>
+  <h1>Rosario terminado</h1>
+  <p id="doneTxt">Que la Virgen María te acompañe.</p>
+  <button class="big" id="again" type="button" style="margin:0 auto">Volver al inicio</button>
+ </div>
+</main>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+ <div>
+  <h3 id="dlgT">¿Empezar de nuevo?</h3>
+  <p>Se borra el avance de este rosario y vuelves a la señal de la cruz.</p>
+  <div class="row"><button class="ghost" id="dlgNo" type="button">Cancelar</button><button class="ok" id="dlgYes" type="button">Reiniciar</button></div>
+ </div>
+</div>
+
+<div class="dlg" id="skinDlg" hidden role="dialog" aria-modal="true" aria-labelledby="skinT">
+ <div style="max-width:520px">
+  <h3 id="skinT">Elige tu rosario</h3>
+  <div class="skins" id="skins2"></div>
+  <div class="row"><button class="ok" id="skinOk" type="button">Listo</button></div>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const ORD=['Primer','Segundo','Tercer','Cuarto','Quinto'];
+
+const SETS={
+ gozosos:{n:'Gozosos',adj:'gozoso',dias:'Lunes y sábado',m:[
+  ['La Encarnación del Hijo de Dios','Lc 1, 26-38'],
+  ['La Visitación de Nuestra Señora a su prima santa Isabel','Lc 1, 39-56'],
+  ['El Nacimiento del Hijo de Dios en Belén','Lc 2, 1-20'],
+  ['La Presentación de Jesús en el Templo','Lc 2, 22-38'],
+  ['El Niño Jesús perdido y hallado en el Templo','Lc 2, 41-52']]},
+ dolorosos:{n:'Dolorosos',adj:'doloroso',dias:'Martes y viernes',m:[
+  ['La Oración de Jesús en el Huerto','Mt 26, 36-46'],
+  ['La Flagelación de Jesús atado a la columna','Jn 19, 1'],
+  ['La Coronación de espinas','Mt 27, 27-31'],
+  ['Jesús con la Cruz a cuestas camino del Calvario','Jn 19, 17'],
+  ['La Crucifixión y Muerte de Nuestro Señor','Lc 23, 33-46']]},
+ gloriosos:{n:'Gloriosos',adj:'glorioso',dias:'Miércoles y domingo',m:[
+  ['La Resurrección del Señor','Mt 28, 1-10'],
+  ['La Ascensión del Señor a los Cielos','Hch 1, 6-11'],
+  ['La Venida del Espíritu Santo sobre los Apóstoles','Hch 2, 1-13'],
+  ['La Asunción de Nuestra Señora a los Cielos','Lc 1, 48-49'],
+  ['La Coronación de la Santísima Virgen como Reina de cielos y tierra','Ap 12, 1']]},
+ luminosos:{n:'Luminosos',adj:'luminoso',dias:'Jueves',m:[
+  ['El Bautismo de Jesús en el Jordán','Mt 3, 13-17'],
+  ['La Autorrevelación de Jesús en las bodas de Caná','Jn 2, 1-11'],
+  ['El Anuncio del Reino de Dios invitando a la conversión','Mc 1, 14-15'],
+  ['La Transfiguración del Señor','Mt 17, 1-8'],
+  ['La Institución de la Eucaristía','Mt 26, 26-29']]}
+};
+const DAYSET=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'];
+
+const PR={
+ cruz:[['','Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro.'],['','En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.']],
+ contri:[['','Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Tú quien eres, Bondad infinita, y porque te amo sobre todas las cosas, me pesa de todo corazón haberte ofendido; también me pesa porque puedes castigarme con las penas del infierno. Ayudado de tu divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.']],
+ credo:[['','Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra.'],['','Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos.'],['','Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.']],
+ pn:[['Guía','Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.'],['Todos','Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.']],
+ am:[['Guía','Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.'],['Todos','Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.']],
+ gl:[['Guía','Gloria al Padre, y al Hijo, y al Espíritu Santo.'],['Todos','Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.']],
+ fat:[['','Oh, Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, y socorre especialmente a las más necesitadas de tu misericordia.']],
+ salve:[['','Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve.'],['','A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando, en este valle de lágrimas.'],['','Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre.'],['','¡Oh clementísima, oh piadosa, oh dulce Virgen María!']],
+ final:[['Guía','Ruega por nosotros, Santa Madre de Dios.'],['Todos','Para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo.'],['Guía','Oremos. Te rogamos nos concedas, Señor Dios nuestro, gozar de continua salud de alma y cuerpo, y por la gloriosa intercesión de la bienaventurada siempre Virgen María, vernos libres de las tristezas de la vida presente y disfrutar de las alegrías eternas. Por Cristo nuestro Señor.'],['Todos','Amén.']],
+ fin:[['','En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.']]
+};
+const RPN='ruega por nosotros.';
+const LIT=[
+ {t:'Letanías: Señor, ten piedad',rows:[['Señor, ten piedad.','Señor, ten piedad.'],['Cristo, ten piedad.','Cristo, ten piedad.'],['Señor, ten piedad.','Señor, ten piedad.'],['Cristo, óyenos.','Cristo, óyenos.'],['Cristo, escúchanos.','Cristo, escúchanos.'],['Dios, Padre celestial,','ten piedad de nosotros.'],['Dios, Hijo, Redentor del mundo,','ten piedad de nosotros.'],['Dios, Espíritu Santo,','ten piedad de nosotros.'],['Santísima Trinidad, un solo Dios,','ten piedad de nosotros.']]},
+ {t:'Letanías: Santa María',rows:['Santa María','Santa Madre de Dios','Santa Virgen de las vírgenes','Madre de Cristo','Madre de la Iglesia','Madre de la misericordia','Madre de la divina gracia','Madre de la esperanza','Madre purísima','Madre castísima','Madre siempre virgen','Madre inmaculada','Madre amable','Madre admirable','Madre del buen consejo','Madre del Creador','Madre del Salvador'].map(x=>[x+',',RPN])},
+ {t:'Letanías: Virgen prudentísima',rows:['Virgen prudentísima','Virgen digna de veneración','Virgen digna de alabanza','Virgen poderosa','Virgen clemente','Virgen fiel','Espejo de justicia','Trono de la sabiduría','Causa de nuestra alegría','Vaso espiritual','Vaso digno de honor','Vaso de insigne devoción','Rosa mística','Torre de David','Torre de marfil','Casa de oro','Arca de la Alianza','Puerta del cielo','Estrella de la mañana'].map(x=>[x+',',RPN])},
+ {t:'Letanías: Salud de los enfermos',rows:['Salud de los enfermos','Refugio de los pecadores','Consuelo de los migrantes','Consoladora de los afligidos','Auxilio de los cristianos','Reina de los Ángeles','Reina de los Patriarcas','Reina de los Profetas','Reina de los Apóstoles','Reina de los Mártires','Reina de los Confesores','Reina de las Vírgenes','Reina de todos los Santos','Reina concebida sin pecado original','Reina asunta a los Cielos','Reina del Santísimo Rosario','Reina de la familia','Reina de la paz'].map(x=>[x+',',RPN])},
+ {t:'Letanías: Cordero de Dios',rows:[['Cordero de Dios, que quitas el pecado del mundo,','perdónanos, Señor.'],['Cordero de Dios, que quitas el pecado del mundo,','escúchanos, Señor.'],['Cordero de Dios, que quitas el pecado del mundo,','ten misericordia de nosotros.']]}
+];
+
+/* Fechas litúrgicas */
+const D=(y,m,d)=>new Date(y,m,d);
+const addD=(t,n)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+n);
+const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const days=(a,b)=>Math.round((b-a)/864e5);
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return D(y,Math.floor(n/31)-1,n%31+1)}
+function adventStart(y){const x=D(y,11,25);return addD(x,-(x.getDay()||7)-21)}
+function baptism(y){let ep=D(y,0,2);while(ep.getDay())ep=addD(ep,1);return ep.getDate()>=7?addD(ep,1):addD(ep,7)}
+function season(t){
+ const y=t.getFullYear(),E=easter(y),ash=addD(E,-46),pent=addD(E,49),adv=adventStart(y);
+ if(t>=D(y,11,25))return{k:'navidad',n:'Tiempo de Navidad'};
+ if(t>=adv)return{k:'adviento',n:'Tiempo de Adviento',w:Math.floor(days(adv,t)/7)+1};
+ if(t<=baptism(y))return{k:'navidad',n:'Tiempo de Navidad'};
+ if(t>=ash&&t<addD(E,-3))return{k:'cuaresma',n:'Cuaresma'};
+ if(t>=addD(E,-3)&&t<E)return{k:'cuaresma',n:'Triduo Pascual'};
+ if(t>=E&&t<=pent)return{k:'pascua',n:'Tiempo de Pascua'};
+ return{k:'ordinario',n:'Tiempo ordinario'};
+}
+function special(t){
+ const y=t.getFullYear(),E=easter(y),m=t.getMonth(),d=t.getDate();
+ const fx={'11-12':'Hoy es la fiesta de Nuestra Señora de Guadalupe.','11-24':'Hoy es Nochebuena.','11-25':'Hoy es Navidad, la Natividad del Señor.','0-1':'Hoy es la solemnidad de Santa María, Madre de Dios.','0-6':'Hoy es día de Reyes.','1-2':'Hoy es la fiesta de la Candelaria.','10-1':'Hoy es la solemnidad de Todos los Santos.','10-2':'Hoy es el Día de los Fieles Difuntos. Más abajo puedes rezar por tus difuntos.','9-7':'Hoy es la fiesta de Nuestra Señora del Rosario.','2-25':'Hoy es la solemnidad de la Anunciación del Señor.','7-15':'Hoy es la solemnidad de la Asunción de la Virgen María.'};
+ const mv=[[addD(E,-46),'Hoy es Miércoles de Ceniza.'],[addD(E,-7),'Hoy es Domingo de Ramos.'],[addD(E,-3),'Hoy es Jueves Santo.'],[addD(E,-2),'Hoy es Viernes Santo.'],[addD(E,-1),'Hoy es Sábado Santo.'],[E,'Hoy es Domingo de Resurrección.'],[addD(E,49),'Hoy es Pentecostés.']];
+ for(const[x,s]of mv)if(same(x,t))return s;
+ if(fx[m+'-'+d])return fx[m+'-'+d];
+ if(m===11&&d<24&&t>=adventStart(y)){const n=days(t,D(y,11,25));return `Faltan ${n} días para Navidad.`}
+ if(m===9)return 'Octubre es el mes del Rosario.';
+ if(m===4)return 'Mayo es el mes de María.';
+ return '';
+}
+function autoStyle(s,t){if(t.getMonth()===11&&t.getDate()===12)return'guadalupe';if(s.k==='adviento'&&t.getMonth()===11&&t.getDate()>=17)return'navidad';return s.k}
+const today=()=>{const n=new Date();return D(n.getFullYear(),n.getMonth(),n.getDate())};
+const dayKey=t=>`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;
+
+/* Estado */
+const DEF={mode:'dia',set:'',style:'auto',contri:true,lit:true,papa:false,dname:'',dg:'el',dset:'hoy',intent:'',fs:1,skin:'madera'};
+let st={screen:'start',cfg:{...DEF},step:0,day:'',S:null};
+let steps=[];
+const T=today(),SEA=season(T),SET_HOY=DAYSET[T.getDay()];
+
+function dale(c){
+ const nm=c.dname.trim(),p={el:'él',ella:'ella',ellos:'ellos'}[c.dg]||'él';
+ return [['Guía',`Dale, Señor, el descanso eterno${nm?' a '+nm:''}.`],['Todos',`Y brille para ${p} la luz perpetua.`],['Guía',c.dg==='ellos'?'Descansen en paz.':'Descanse en paz.'],['Todos','Amén.']];
+}
+function build(c){
+ const S=[],set=SETS[c.set],df=c.mode==='difunto';
+ const add=(sec,title,bead,o)=>S.push(Object.assign({sec,title,bead,parts:[],cnt:{}},o));
+ let ofr='';
+ if(df){const nm=c.dname.trim();ofr=`Ofrecemos este Santo Rosario por el eterno descanso ${nm?'de '+nm:c.dg==='ellos'?'de nuestros difuntos':c.dg==='ella'?'de nuestra hermana difunta':'de nuestro hermano difunto'}.`}
+ if(c.intent.trim())ofr+=(ofr?' ':'')+'Intención: '+c.intent.trim();
+ add('ini','Señal de la cruz','cruz',{parts:PR.cruz,extra:ofr});
+ if(c.contri)add('ini','Acto de contrición','cruz',{parts:PR.contri});
+ add('ini','Credo','cruz',{parts:PR.credo});
+ add('ini','Padre Nuestro','p1',{parts:PR.pn,cnt:{pn:1}});
+ ['la fe','la esperanza','la caridad'].forEach((x,i)=>add('ini',`Avemaría ${i+1} de 3`,'p'+(2+i),{parts:PR.am,cnt:{am:1},extra:`Por el aumento de ${x}.`}));
+ add('ini','Gloria','p5',{parts:PR.gl,cnt:{gl:1}});
+ add('ini','Oración de Fátima','p5',{parts:PR.fat});
+ set.m.forEach(([nm,cit],d)=>{
+  const big=d?'L'+d:'p5',sec='m'+(d+1),lab=`${ORD[d]} misterio ${set.adj}`,after=d<4?'L'+(d+1):'medal';
+  add(sec,lab,big,{mist:nm,cit,lab});
+  add(sec,'Padre Nuestro',big,{parts:PR.pn,cnt:{pn:1},lab:lab+': '+nm});
+  for(let i=0;i<10;i++)add(sec,`Avemaría ${i+1} de 10`,`d${d}b${i}`,{parts:PR.am,cnt:{am:1},lab:lab+': '+nm,am:i+1});
+  add(sec,'Gloria',after,{parts:PR.gl,cnt:{gl:1},lab:lab+': '+nm});
+  add(sec,'Oración de Fátima',after,{parts:PR.fat,lab:lab+': '+nm});
+  if(df)add(sec,'Por el eterno descanso',after,{parts:dale(c),lab:lab+': '+nm});
+ });
+ if(c.papa){const e='Por las intenciones del Santo Padre.';add('fin','Padre Nuestro','medal',{parts:PR.pn,cnt:{pn:1},extra:e});add('fin','Avemaría','medal',{parts:PR.am,cnt:{am:1},extra:e});add('fin','Gloria','medal',{parts:PR.gl,cnt:{gl:1},extra:e})}
+ add('fin','Salve','medal',{parts:PR.salve});
+ if(c.lit)LIT.forEach(l=>add('fin',l.t,'medal',{rows:l.rows}));
+ add('fin','Oración final','medal',{parts:PR.final});
+ if(df)add('fin','Por su alma','medal',{parts:dale(c).concat([['','Que su alma y las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz.'],['Todos','Amén.']])});
+ add('fin','Señal de la cruz','cruz',{parts:PR.fin});
+ return S;
+}
+
+const R=150,CX=180,CY=172,MY=CY+R;
+const POS={};
+(()=>{
+ POS.medal=[CX,MY,'m'];
+ for(let k=1;k<55;k++){const a=Math.PI/2+k*2*Math.PI/55,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a);
+  if(k%11===0)POS['L'+k/11]=[x,y,'L'];else{const d=Math.floor(k/11),i=k%11-1;POS[`d${d}b${i}`]=[x,y,'s']}}
+ [['p5',MY+34,'L'],['p4',MY+58,'s'],['p3',MY+76,'s'],['p2',MY+94,'s'],['p1',MY+122,'L']].forEach(([id,y,t])=>POS[id]=[CX,y,t]);
+ POS.cruz=[CX,MY+190,'c'];
+})();
+/* Rosario dibujado */
+const SKINS={
+ madera:{n:'Madera',d:'Madera clara con cuentas de nogal',s:{c:['#f6d6a8','#bf8146','#5e3214'],sh:'r'},L:{c:['#b0703f','#5b2d12','#1e0d05'],sh:'r'},mt:['#fbe9b5','#b98b3b','#4e3308'],ch:'#a88444',co:'#4a300a'},
+ joya:{n:'Joyita',d:'Perlas con rubíes y oro',s:{c:['#ffffff','#f3ebe3','#ad9e8e'],sh:'r'},L:{c:['#ffb3bc','#c8122f','#43030e'],sh:'f'},mt:['#fff6c4','#dcad3c','#6a4a09'],ch:'#d6a93e',co:'#6a4a09'},
+ cristal:{n:'Cristal',d:'Cristal azul con amatista',s:{c:['#ffffff','#c2e8fb','#3a83bd'],sh:'f',op:.9},L:{c:['#f6e6ff','#9d5fe6','#341063'],sh:'f',op:.92},mt:['#ffffff','#cdd4de','#5a6574'],ch:'#bcc5d1',co:'#3e4856'},
+ plata:{n:'Plata',d:'Plata con lapislázuli',s:{c:['#ffffff','#d6dce3','#5c6775'],sh:'r'},L:{c:['#aac6ff','#2346a6','#091947'],sh:'r'},mt:['#ffffff','#d6dce3','#5c6775'],ch:'#aab3bf',co:'#3e4856'},
+ rosa:{n:'Rosa mística',d:'Cuarzo rosa con granate',s:{c:['#fff6f8','#f3b8c6','#a3475f'],sh:'r'},L:{c:['#f28aa0','#8d1634','#30030d'],sh:'f'},mt:['#fff6c4','#dcad3c','#6a4a09'],ch:'#d6a93e',co:'#6a4a09'},
+ tema:{n:'Del tiempo',d:'Colores del tiempo litúrgico',s:{c:['#ffffff','var(--ink)','var(--bg)'],sh:'r'},L:{c:['#ffffff','var(--acc)','var(--bg)'],sh:'r'},mt:['#ffffff','var(--rule)','var(--bg)'],ch:'var(--rule)',co:'var(--bg)'}
+};
+const skinOf=()=>SKINS[st.cfg.skin]||SKINS.madera;
+let uid=0;
+const f1=n=>+n.toFixed(1);
+function defs(sk,pre){
+ const st_=(o,c)=>`<stop offset="${o}" style="stop-color:${c}"/>`;
+ const rg=(id,c)=>`<radialGradient id="${pre}${id}" cx=".38" cy=".3" r=".8">${st_(0,c[0])}${st_(.5,c[1])}${st_(1,c[2])}</radialGradient>`;
+ return `<defs>${rg('s',sk.s.c)}${rg('L',sk.L.c)}<linearGradient id="${pre}m" x1="0" y1="0" x2="1" y2="1">${st_(0,sk.mt[0])}${st_(.35,sk.mt[1])}${st_(.62,sk.mt[2])}${st_(.85,sk.mt[1])}${st_(1,sk.mt[0])}</linearGradient><radialGradient id="${pre}h"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></radialGradient><filter id="${pre}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter></defs>`;
+}
+function oct(x,y,r){let p=[];for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;p.push([x+r*Math.cos(a),y+r*Math.sin(a)])}return p}
+function bead(x,y,r,m,id,pre,key){
+ const op=m.op?` fill-opacity="${m.op}"`:'';let s=`<g class="b"${key?` data-b="${key}"`:''}>`;
+ if(m.sh==='f'){
+  const o=oct(x,y,r),i=oct(x,y,r*.52);
+  s+=`<polygon points="${o.map(p=>p.map(f1).join(',')).join(' ')}" fill="url(#${pre}${id})"${op} stroke="${m.c[2]}" stroke-opacity=".6" stroke-width=".6"/>`;
+  s+=o.map((p,k)=>`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(i[k][0])}" y2="${f1(i[k][1])}" stroke="#fff" stroke-opacity=".28" stroke-width=".5"/>`).join('');
+  s+=`<polygon points="${i.map(p=>p.map(f1).join(',')).join(' ')}" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>`;
+  s+=`<ellipse cx="${f1(x-r*.3)}" cy="${f1(y-r*.42)}" rx="${f1(r*.34)}" ry="${f1(r*.16)}" fill="#fff" opacity=".85" transform="rotate(-25 ${f1(x-r*.3)} ${f1(y-r*.42)})"/>`;
+ }else{
+  s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="url(#${pre}${id})"${op} stroke="${m.c[2]}" stroke-opacity=".55" stroke-width=".6"/>`;
+  s+=`<ellipse cx="${f1(x-r*.32)}" cy="${f1(y-r*.38)}" rx="${f1(r*.36)}" ry="${f1(r*.22)}" fill="#fff" opacity=".8" transform="rotate(-30 ${f1(x-r*.32)} ${f1(y-r*.38)})"/><circle cx="${f1(x+r*.38)}" cy="${f1(y+r*.42)}" r="${f1(r*.2)}" fill="#fff" opacity=".18"/>`;
+ }
+ return s+`<circle class="rg" fill="none" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+2.6)}"/></g>`;
+}
+function crossSVG(x,y,sk,pre){
+ const parts=`<rect x="${x-4.5}" y="${y-42}" width="9" height="90" rx="1.5"/><rect x="${x-26}" y="${y-24}" width="52" height="9" rx="1.5"/><circle cx="${x}" cy="${y-43}" r="5.6"/><circle cx="${x-27}" cy="${y-19.5}" r="5.6"/><circle cx="${x+27}" cy="${y-19.5}" r="5.6"/><circle cx="${x}" cy="${y+49}" r="5.6"/>`;
+ const yA=y-21;
+ const corpus=`<circle cx="${x}" cy="${yA-6.5}" r="3.3"/><path d="M${x-20} ${yA-1.5}Q${x-9} ${yA+1} ${x-3.4} ${yA-2}L${x+3.4} ${yA-2}Q${x+9} ${yA+1} ${x+20} ${yA-1.5}L${x+20} ${yA+1}Q${x+9} ${yA+4.5} ${x+3.6} ${yA+3}L${x+3.2} ${yA+18}L${x+4.8} ${yA+27}L${x+1.8} ${yA+46}L${x-1.8} ${yA+46}L${x-4.8} ${yA+27}L${x-3.2} ${yA+18}L${x-3.6} ${yA+3}Q${x-9} ${yA+4.5} ${x-20} ${yA+1}Z"/>`;
+ return `<g class="b bx" data-b="cruz"><g fill="#000" opacity=".4" filter="url(#${pre}b)" transform="translate(2 3)">${parts}</g><g fill="${sk.co}" stroke="${sk.co}" stroke-width="2">${parts}</g><g fill="url(#${pre}m)">${parts}</g><path d="M${x} ${y-44}V${y+50}M${x-28} ${y-19.5}H${x+28}" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><g fill="${sk.co}" opacity=".88">${corpus}</g><circle class="rg" fill="none" cx="${x}" cy="${y}" r="0"/></g>`;
+}
+function medalSVG(x,y,sk,pre){
+ let rays='';for(let i=0;i<20;i++){const a=i*Math.PI/10;rays+=`M${f1(x+5.5*Math.cos(a))} ${f1(y+8.5*Math.sin(a))}L${f1(x+10*Math.cos(a))} ${f1(y+13.5*Math.sin(a))}`}
+ return `<g class="b bx" data-b="medal"><ellipse cx="${x+1.5}" cy="${y+2.5}" rx="15" ry="19" fill="#000" opacity=".4" filter="url(#${pre}b)"/><ellipse cx="${x}" cy="${y}" rx="15" ry="19" fill="url(#${pre}m)" stroke="${sk.co}" stroke-width="1.2"/><ellipse cx="${x}" cy="${y}" rx="12" ry="15.8" fill="none" stroke="${sk.co}" stroke-opacity=".55" stroke-width=".8"/><path d="${rays}" stroke="${sk.co}" stroke-opacity=".6" stroke-width=".8"/><path d="M${x} ${y-6}Q${x+4.6} ${y-3.5} ${x+4.2} ${y+8.5}L${x-4.2} ${y+8.5}Q${x-4.6} ${y-3.5} ${x} ${y-6}Z" fill="${sk.co}" opacity=".78"/><circle cx="${x}" cy="${y-7.3}" r="2.1" fill="${sk.co}" opacity=".78"/><circle class="rg" fill="none" cx="${x}" cy="${y}" r="21"/></g>`;
+}
+function chain(d,sk){return `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2.8"/><path d="${d}" fill="none" stroke="${sk.ch}" stroke-width="1.9" stroke-dasharray="2.4 1.5" stroke-linecap="round"/>`}
+function rosSVG(id){
+ const sk=skinOf(),pre='r'+(++uid);
+ const loop=`M${CX} ${CY-R}a${R} ${R} 0 1 1 0 ${2*R}a${R} ${R} 0 1 1 0 ${-2*R}`;
+ let sh='',bs='';
+ for(const b in POS){const[x,y,t]=POS[b];if(t!=='s'&&t!=='L')continue;const r=t==='s'?6.4:9.4;
+  sh+=`<circle cx="${f1(x+1.6)}" cy="${f1(y+2.6)}" r="${r}"/>`;
+  bs+=bead(x,y,r,t==='s'?sk.s:sk.L,t,pre,b)}
+ return `<svg viewBox="0 0 360 ${MY+250}" ${id?`id="${id}"`:''} role="img" aria-label="Rosario de ${sk.n.toLowerCase()}">${defs(sk,pre)}${chain(loop,sk)}${chain(`M${CX} ${MY}V${MY+140}`,sk)}<g fill="#000" opacity=".42" filter="url(#${pre}b)">${sh}</g>${id?`<circle id="halo" class="halo" cx="-60" cy="-60" r="24" fill="url(#${pre}h)"/>`:''}${bs}${medalSVG(CX,MY,sk,pre)}${crossSVG(CX,POS.cruz[1],sk,pre)}</svg>`;
+}
+function strand(k){
+ const sk=SKINS[k],pre='q'+(++uid);let sh='',bs='';
+ [12,29,46,63,90,117,134,151].forEach((x,i)=>{const big=i===4,r=big?10.5:7;sh+=`<circle cx="${x+1.4}" cy="${22.4}" r="${r}"/>`;bs+=bead(x,20,r,big?sk.L:sk.s,big?'L':'s',pre,'')});
+ return `<svg viewBox="0 0 164 40" aria-hidden="true">${defs(sk,pre)}${chain('M2 20H162',sk)}<g fill="#000" opacity=".35" filter="url(#${pre}b)">${sh}</g>${bs}</svg>`;
+}
+function art(style){
+ if(style==='navidad')return `<svg viewBox="0 0 120 120" style="position:absolute;top:0;right:4%;width:min(24%,104px)"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6d0" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#sg)"/><path d="M60 8l7 38 38 14-38 8-7 44-7-44-38-8 38-14z" fill="var(--rule)"/><path d="M60 30l3 22 22 8-22 4-3 26-3-26-22-4 22-8z" fill="#fff6d0" opacity=".7"/></svg>`;
+ if(style==='adviento'){const w=SEA.k==='adviento'?SEA.w:4,cl=['#7d4cc0','#7d4cc0','#e9a9c6','#7d4cc0'];return `<svg viewBox="0 0 140 90" style="position:absolute;top:0;right:2%;width:min(32%,136px)"><ellipse cx="70" cy="72" rx="60" ry="13" fill="none" stroke="#2f6b3c" stroke-width="11"/><ellipse cx="70" cy="70" rx="60" ry="13" fill="none" stroke="#4f8a5b" stroke-width="6" stroke-dasharray="3 4"/>${[22,52,88,118].map((x,i)=>`<rect x="${x-5}" y="${36+(i%2)*6}" width="10" height="${30-(i%2)*6}" rx="2" fill="${cl[i]}"/>${i<w?`<path d="M${x} ${21+(i%2)*6}q6 8 0 13q-6-5 0-13z" fill="#ffd36b"/>`:''}`).join('')}</svg>`}
+ if(style==='pascua')return `<svg viewBox="0 0 120 80" style="position:absolute;top:0;right:4%;width:min(26%,112px)"><circle cx="60" cy="62" r="28" fill="var(--rule)" opacity=".9"/>${[0,1,2,3,4,5,6].map(i=>{const a=Math.PI+i*Math.PI/6;return `<line x1="${f1(60+36*Math.cos(a))}" y1="${f1(62+36*Math.sin(a))}" x2="${f1(60+50*Math.cos(a))}" y2="${f1(62+50*Math.sin(a))}" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>`}).join('')}</svg>`;
+ return '';
+}
+
+/* Interfaz */
+const fmtDate=t=>`${DIAS[t.getDay()]} ${t.getDate()} de ${MESES[t.getMonth()]}`;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function styleNow(){return st.cfg.style==='auto'?autoStyle(SEA,T):st.cfg.style}
+function applyStyle(){const v=styleNow();document.body.dataset.style=v;document.body.classList.toggle('stars',v==='guadalupe'||v==='navidad')}
+function drawSkins(){const h=()=>Object.keys(SKINS).map(k=>`<button type="button" class="skin${k===st.cfg.skin?' on':''}" data-skin="${k}" aria-pressed="${k===st.cfg.skin}">${strand(k)}<b>${SKINS[k].n}</b><span>${SKINS[k].d}</span></button>`).join('');$('#skins').innerHTML=h();$('#skins2').innerHTML=h()}
+function setSkin(k){if(!SKINS[k])return;st.cfg.skin=k;drawSkins();$('#pic').innerHTML=rosSVG('')+art(styleNow());if(steps.length&&st.screen==='pray'){$('#rosSvg').innerHTML=rosSVG('rs');draw()}else save()}
+function drawStart(){
+ drawSkins();
+ const set=SETS[SET_HOY];
+ $('#season').textContent=`${cap(fmtDate(T))}, ${SEA.w?`${['primera','segunda','tercera','cuarta'][SEA.w-1]} semana de Adviento`:SEA.n.charAt(0).toLowerCase()+SEA.n.slice(1)}.`;
+ $('#todayline').innerHTML=`Hoy tocan los <b>Misterios ${set.n}</b>`;
+ const sp=special(T);$('#special').textContent=sp;$('#special').hidden=!sp;
+ $('#mys').innerHTML=set.m.map(m=>`<li>${esc(m[0])}</li>`).join('');
+ $('#pic').innerHTML=rosSVG('')+art(styleNow());
+ $('#picks').innerHTML=Object.entries(SETS).map(([k,v])=>`<button type="button" class="pick${k===SET_HOY?' today':''}" data-set="${k}"><b>${v.n}</b><span>${v.dias}${k===SET_HOY?', hoy':''}</span></button>`).join('');
+ $('#dset').innerHTML=`<option value="hoy">Los de hoy (${set.n.toLowerCase()})</option>`+Object.entries(SETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+ const c=st.cfg;
+ $('#style').value=c.style;$('#oc').checked=c.contri;$('#ol').checked=c.lit;$('#op').checked=c.papa;
+ $('#dname').value=c.dname;$('#dg').value=c.dg;$('#dset').value=c.dset;$('#intent').value=c.intent;
+ const sn=$('#sunnote');
+ if(T.getDay()===0&&['adviento','navidad','cuaresma'].includes(SEA.k)){sn.hidden=false;sn.textContent=SEA.k==='cuaresma'?'Los domingos de Cuaresma hay quien prefiere rezar los misterios dolorosos. Puedes elegirlos abajo.':'Los domingos de Adviento y Navidad hay quien prefiere rezar los misterios gozosos. Puedes elegirlos abajo.'}else sn.hidden=true;
+ const cont=$('#cont');
+ if(st.S&&st.S.day===dayKey(T)&&st.S.step>0){const s=st.S;cont.hidden=false;$('#contTxt').textContent=`Tienes un rosario a medias. Ibas en ${(s.sec||'ini')[0]==='m'?'el '+where(s.sec).toLowerCase():where(s.sec||'ini').toLowerCase()}.`}else cont.hidden=true;
+}
+function readForm(){const c=st.cfg;c.style=$('#style').value;c.contri=$('#oc').checked;c.lit=$('#ol').checked;c.papa=$('#op').checked;c.dname=$('#dname').value.slice(0,60);c.dg=$('#dg').value;c.dset=$('#dset').value;c.intent=$('#intent').value.slice(0,140)}
+function show(scr){st.screen=scr;['start','pray','done'].forEach(x=>$('#'+x).hidden=x!==scr);document.body.classList.toggle('lock',scr==='pray');if(scr==='start')drawStart();save()}
+function begin(mode,set){
+ readForm();st.cfg.mode=mode;st.cfg.set=set;st.step=0;
+ steps=build(st.cfg);
+ $('#rosSvg').innerHTML=rosSVG('rs');
+ drawChips();show('pray');draw();
+}
+function titleOf(c){return c.mode==='difunto'?`Misterios ${SETS[c.set].n}, por ${c.dname.trim()||'un difunto'}`:`Misterios ${SETS[c.set].n}`}
+function drawChips(){
+ const L=[['ini','Inicio'],['m1','1.º'],['m2','2.º'],['m3','3.º'],['m4','4.º'],['m5','5.º'],['fin','Final']];
+ $('#chips').innerHTML=L.map(([k,n])=>`<button type="button" data-sec="${k}">${n}${k[0]==='m'?' misterio':''}</button>`).join('');
+}
+function where(sec){return sec==='ini'?'El inicio':sec==='fin'?'Las oraciones finales':`${ORD[+sec[1]-1]} misterio`}
+function tally(upTo){const t={pn:0,am:0,gl:0};for(let i=0;i<upTo;i++)for(const k in steps[i].cnt)t[k]+=steps[i].cnt[k];return t}
+function draw(){
+ const s=steps[st.step],c=st.cfg;
+ $('#ptitle').textContent=titleOf(c);
+ $('#psub').textContent=where(s.sec);
+ $('#sec').textContent=s.lab||(s.sec==='ini'?'Inicio':'Para terminar');
+ $('#st').textContent=s.mist?'Contemplamos':s.title;
+ let h='';
+ if(s.extra)h+=`<p class="extra">${esc(s.extra)}</p>`;
+ if(s.mist)h+=`<p class="mist">${esc(s.mist)}</p><p class="cit">${esc(s.cit)}</p><p class="extra">Después de anunciarlo, se reza un Padre Nuestro y diez Avemarías.</p>`;
+ if(s.rows)h+=`<ul class="lit">${s.rows.map(([a,b])=>`<li><span>${esc(a)}</span><span class="r">${esc(b)}</span></li>`).join('')}</ul>`;
+ h+=s.parts.map(([w,t])=>`<p>${w?`<span class="who">${esc(w)}</span>`:''}<span class="${w==='Todos'?'resp':''}">${esc(t)}</span></p>`).join('');
+ $('#txt').innerHTML=h;$('#card').scrollTop=0;
+ $('#back').disabled=st.step===0;
+ $('#next').textContent=st.step===steps.length-1?'Terminar':'Siguiente';
+ for(const b of document.querySelectorAll('#rs .b'))b.classList.remove('dn','cur');
+ const first={};steps.forEach((x,i)=>{if(!(x.bead in first))first[x.bead]=i});
+ for(const k in first){if(first[k]<st.step&&k!==s.bead){const e=document.querySelector(`#rs [data-b="${k}"]`);e&&e.classList.add('dn')}}
+ const cur=document.querySelector(`#rs [data-b="${s.bead}"]`);
+ if(cur){cur.classList.add('cur');const[x,y]=POS[s.bead];const h2=$('#halo');h2.setAttribute('cx',x);h2.setAttribute('cy',y);h2.setAttribute('r',s.bead==='cruz'?40:s.bead==='medal'?30:22)}
+ for(const b of document.querySelectorAll('#chips button'))b.classList.toggle('on',b.dataset.sec===s.sec);
+ const on=document.querySelector('#chips .on');on&&on.scrollIntoView({block:'nearest',inline:'nearest'});
+ document.documentElement.style.setProperty('--fs',c.fs);
+ save();
+}
+function go(n){
+ if(n>=steps.length){finish();return}
+ st.step=Math.max(0,n);draw();
+ try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+}
+function finish(){
+ const c=st.cfg;
+ $('#doneTxt').textContent=c.mode==='difunto'?`Rezaste los Misterios ${SETS[c.set].n} por el eterno descanso ${c.dname.trim()?'de '+c.dname.trim():'de tus difuntos'}. Que descanse en paz.`:`Rezaste los Misterios ${SETS[c.set].n}. Que la Virgen María te acompañe hoy.`;
+ $('#donePic').innerHTML=`<div class="pic" style="max-width:220px;margin:0 auto">${rosSVG('')}</div>`;
+ st.step=0;st.S=null;show('done');
+}
+function save(){
+ const S=st.screen==='pray'&&steps.length?{day:dayKey(T),step:st.step,total:steps.length,title:steps[st.step].title,sec:steps[st.step].sec,cfg:st.cfg}:st.S&&st.screen!=='done'?st.S:null;
+ st.S=S;
+ const data={screen:st.screen,cfg:st.cfg,S};
+ try{localStorage.setItem('rosario.v1',JSON.stringify(data))}catch(e){}
+ latest=data;
+}
+let latest=null;
+window.claude?.hot?.snapshot?.(()=>latest);
+
+/* Eventos */
+$('#go').onclick=()=>begin('dia',SET_HOY);
+$('#godf').onclick=()=>{readForm();begin('difunto',st.cfg.dset==='hoy'?SET_HOY:st.cfg.dset)};
+$('#picks').onclick=e=>{const b=e.target.closest('.pick');if(b)begin('dia',b.dataset.set)};
+$('#contBtn').onclick=()=>{const S=st.S;st.cfg={...DEF,...S.cfg,skin:st.cfg.skin};steps=build(st.cfg);st.step=Math.min(S.step,steps.length-1);$('#rosSvg').innerHTML=rosSVG('rs');drawChips();show('pray');draw()};
+$('#style').onchange=()=>{readForm();applyStyle();drawStart();save()};
+for(const id of['oc','ol','op','dname','dg','dset','intent'])$('#'+id).addEventListener('change',()=>{readForm();save()});
+$('#skins').onclick=e=>{const b=e.target.closest('.skin');if(b)setSkin(b.dataset.skin)};
+$('#skins2').onclick=e=>{const b=e.target.closest('.skin');if(b)setSkin(b.dataset.skin)};
+$('#skinBtn').onclick=()=>{drawSkins();$('#skinDlg').hidden=false;$('#skinOk').focus()};
+$('#skinOk').onclick=()=>{$('#skinDlg').hidden=true};
+$('#skinDlg').onclick=e=>{if(e.target.id==='skinDlg')$('#skinDlg').hidden=true};
+$('#next').onclick=()=>go(st.step+1);
+$('#back').onclick=()=>go(st.step-1);
+$('#ros').onclick=()=>go(st.step+1);
+$('#menu').onclick=()=>show('start');
+$('#again').onclick=()=>show('start');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=steps.findIndex(x=>x.sec===b.dataset.sec);if(i>=0)go(i)};
+$('#fsp').onclick=()=>{st.cfg.fs=Math.min(1.5,+(st.cfg.fs+.1).toFixed(1));draw()};
+$('#fsm').onclick=()=>{st.cfg.fs=Math.max(.8,+(st.cfg.fs-.1).toFixed(1));draw()};
+$('#reset').onclick=()=>{$('#dlg').hidden=false;$('#dlgYes').focus()};
+$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
+$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;go(0)};
+document.addEventListener('keydown',e=>{
+ if(!$('#skinDlg').hidden){if(e.key==='Escape')$('#skinDlg').hidden=true;return}
+ if(!$('#dlg').hidden){if(e.key==='Escape')$('#dlg').hidden=true;return}
+ if(st.screen!=='pray'||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();go(st.step+1)}
+ else if(e.key==='ArrowLeft'){e.preventDefault();go(st.step-1)}
+});
+
+/* Arranque */
+function start(d){
+ let data=d&&d.cfg?d:null;
+ if(!data){try{data=JSON.parse(localStorage.getItem('rosario.v1')||'null')}catch(e){data=null}}
+ if(data){st.cfg={...DEF,...data.cfg};st.S=data.S||null}
+ applyStyle();
+ if(data&&data.screen==='pray'&&st.S&&st.S.day===dayKey(T)){st.cfg={...DEF,...st.S.cfg,skin:st.cfg.skin};steps=build(st.cfg);st.step=Math.min(st.S.step,steps.length-1);$('#rosSvg').innerHTML=rosSVG('rs');drawChips();show('pray');draw()}
+ else show('start');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

@@ -15,27 +15,57 @@
 <meta name="claude:search" content="Rosario católico interactivo en español que al abrir muestra los misterios que tocan según el día y el tiempo litúrgico. Se reza tocando las cuentas de un rosario dibujado, con el texto completo de cada oración y varios estilos de rosario (madera, perlas con rubí, cristal, plata, cuarzo rosa), contadores de Padres Nuestros, Avemarías y Glorias, Salve y Letanías lauretanas. Las cuentas se dibujan como objetos reales con brillo y sombra sobre un fondo con textura. Incluye rosario por un difunto, elección de misterios y estilos de Adviento, Navidad, Cuaresma, Pascua, Guadalupano y Tiempo ordinario.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link id="fuentes" crossorigin href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital@0;1&family=Dancing+Script:wght@600&family=EB+Garamond:ital@0;1&family=Grenze+Gotisch:wght@500&family=IM+Fell+English:ital@0;1&family=Lora:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--fs:1}
+:root,[data-font=clasica]{--fh:"IM Fell English",Georgia,serif;--ft:Alegreya,Georgia,serif;--fu:"Alegreya Sans",system-ui,sans-serif}
+[data-font=solemne]{--fh:Marcellus,Georgia,serif;--ft:"EB Garamond",Georgia,serif}
+[data-font=cursiva]{--fh:"Dancing Script",cursive;--ft:Lora,Georgia,serif}
+[data-font=misal]{--fh:"Grenze Gotisch",Georgia,serif;--ft:"Crimson Pro",Georgia,serif}
+[data-font=facil]{--fh:"Atkinson Hyperlegible",Verdana,sans-serif;--ft:"Atkinson Hyperlegible",Verdana,sans-serif;--fu:"Atkinson Hyperlegible",Verdana,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;position:relative}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 18%,var(--glow),transparent 70%)}
+[data-style][data-style=clasico],[data-style][data-style=pascua]{--g1:color-mix(in srgb,var(--bg) 86%,var(--rule));--g2:color-mix(in srgb,var(--bg) 74%,var(--rule))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fu);overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:-35%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 46% 36% at 50% 42%,var(--glow),transparent 72%);transition:transform 1.9s ease-in-out}
+/* La luz acompaña a la cámara en cada misterio */
+[data-m="1"]::before{transform:translate(9%,8%)}[data-m="2"]::before{transform:translate(-13%,1%)}[data-m="3"]::before{transform:translate(0,-6%) scale(1.12)}[data-m="4"]::before{transform:translate(13%,1%)}[data-m="5"]::before{transform:translate(-9%,8%) scale(1.15)}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#bg .cielo{position:absolute;top:0;left:50%;width:max(100%,430px);transform:translateX(-50%);height:auto}
+#bg .suelo{position:absolute;left:0;right:0;bottom:0}
+.lock #bg .suelo{bottom:calc(clamp(234px,29vh,330px) + 96px)}
+#bg .suelo svg{display:block;width:100%;height:auto;max-height:48vh}
+#bg .suelo::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:100vh;background:var(--g2)}
+@keyframes titila{50%{opacity:.2}}
+@keyframes cae{from{transform:translate3d(0,-6vh,0) rotate(0)}50%{transform:translate3d(5vw,48vh,0) rotate(200deg)}to{transform:translate3d(-2vw,106vh,0) rotate(400deg)}}
+@keyframes sube{0%{transform:translate3d(0,104vh,0) scale(1);opacity:0}15%{opacity:.8}60%{transform:translate3d(4vw,40vh,0) scale(.8)}100%{transform:translate3d(-2vw,-4vh,0) scale(.3);opacity:0}}
+@keyframes llama{50%{transform:scaleY(1.18) skewX(3deg)}}
+.tw{animation:titila 4s ease-in-out infinite}.fl{animation:llama 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.pz{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);opacity:var(--o,.6);animation:cae var(--d) linear var(--w) infinite}
+.pz.nieve{border-radius:50%;background:#fff}
+.pz.petalo{border-radius:80% 10% 70% 30%;background:var(--c)}
+.pz.hoja{border-radius:0 90% 0 90%;background:var(--c)}
+.pz.brasa{border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);animation-name:sube}
+.quieto .pz{display:none}.quieto .tw,.quieto .fl{animation:none}
+@media(prefers-reduced-motion:reduce){.pz{display:none}.tw,.fl{animation:none}body::before{transition:none}}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain,.09);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body.stars::before{background:radial-gradient(ellipse 80% 60% at 50% 18%,var(--glow),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23e7c46a'%3E%3Cpath d='M30 20l2.2 6.3 6.3 2.2-6.3 2.2L30 37l-2.2-6.3-6.3-2.2 6.3-2.2z' opacity='.5'/%3E%3Cpath d='M150 60l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' opacity='.4'/%3E%3Cpath d='M90 140l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z' opacity='.45'/%3E%3Cpath d='M190 170l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z' opacity='.35'/%3E%3Cpath d='M60 200l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z' opacity='.3'/%3E%3C/g%3E%3C/svg%3E")}
 main,.dlg{position:relative;z-index:1}
 /* Paletas por tiempo litúrgico */
-body,body[data-style=clasico]{--bg:light-dark(#f7f8fb,#0e1830);--glow:light-dark(#ffffff,#1f3566);--ink:light-dark(#18213a,#eef2fa);--mut:light-dark(#525d78,#aab6d2);--panel:light-dark(#ffffff,#15224199);--rule:light-dark(#b38a2e,#d7b25a);--line:light-dark(#d8deea,#2d3d63);--acc:light-dark(#1f3f8f,#d7b25a);--accInk:light-dark(#ffffff,#0e1830);--grain:light-dark(.05,.1)}
-body[data-style=guadalupe]{--bg:#0b3b38;--glow:#16605a;--ink:#f6efdc;--mut:#bcd3c9;--panel:#0d4743cc;--rule:#d9b04f;--line:#2a6a63;--acc:#d9b04f;--accInk:#0b2e2b}
-body[data-style=navidad]{--bg:#4c0d18;--glow:#7d1d2c;--ink:#fbf1e2;--mut:#ecc9b7;--panel:#5d1220cc;--rule:#deb35a;--line:#7b2a37;--acc:#deb35a;--accInk:#3a0710}
-body[data-style=adviento]{--bg:#24163f;--glow:#432c70;--ink:#f6f1ff;--mut:#cbbfe6;--panel:#2f1d52cc;--rule:#e9a9c6;--line:#4a3876;--acc:#e9a9c6;--accInk:#24163f}
-body[data-style=cuaresma]{--bg:#29152f;--glow:#4a2753;--ink:#f6eef7;--mut:#d2c0d6;--panel:#36193ecc;--rule:#cfa964;--line:#523259;--acc:#cfa964;--accInk:#29152f}
-body[data-style=pascua]{--bg:light-dark(#fbfaf5,#1a1810);--glow:light-dark(#ffffff,#3a3420);--ink:light-dark(#2a2416,#f8f0dc);--mut:light-dark(#6c6146,#d4c8a6);--panel:light-dark(#ffffffd9,#26221799);--rule:light-dark(#b8892a,#e3bd5c);--line:light-dark(#e8dfc6,#3e3726);--acc:light-dark(#9c6f12,#e3bd5c);--accInk:light-dark(#ffffff,#1a1810);--grain:light-dark(.05,.1)}
-body[data-style=ordinario]{--bg:#10362a;--glow:#1f5a45;--ink:#eef6f0;--mut:#b6d3c3;--panel:#154434cc;--rule:#e6c66f;--line:#2b5d4b;--acc:#e6c66f;--accInk:#10362a}
+[data-style]{--g1:color-mix(in srgb,var(--bg) 78%,#000);--g2:color-mix(in srgb,var(--bg) 58%,#000);--mo:var(--rule)}
+body,[data-style=clasico]{--bg:light-dark(#f7f8fb,#0e1830);--glow:light-dark(#ffffff,#1f3566);--ink:light-dark(#18213a,#eef2fa);--mut:light-dark(#525d78,#aab6d2);--panel:light-dark(#ffffff,#15224199);--rule:light-dark(#b38a2e,#d7b25a);--line:light-dark(#d8deea,#2d3d63);--acc:light-dark(#1f3f8f,#d7b25a);--accInk:light-dark(#ffffff,#0e1830);--grain:.06}
+[data-style=guadalupe]{--bg:#0b3b38;--glow:#16605a;--ink:#f6efdc;--mut:#bcd3c9;--panel:#0d4743cc;--rule:#d9b04f;--line:#2a6a63;--acc:#d9b04f;--accInk:#0b2e2b}
+[data-style=navidad]{--bg:#4c0d18;--glow:#7d1d2c;--ink:#fbf1e2;--mut:#ecc9b7;--panel:#5d1220cc;--rule:#deb35a;--line:#7b2a37;--acc:#deb35a;--accInk:#3a0710}
+[data-style=adviento]{--bg:#24163f;--glow:#432c70;--ink:#f6f1ff;--mut:#cbbfe6;--panel:#2f1d52cc;--rule:#e9a9c6;--line:#4a3876;--acc:#e9a9c6;--accInk:#24163f}
+[data-style=cuaresma]{--bg:#29152f;--glow:#4a2753;--ink:#f6eef7;--mut:#d2c0d6;--panel:#36193ecc;--rule:#cfa964;--line:#523259;--acc:#cfa964;--accInk:#29152f}
+[data-style=pascua]{--bg:light-dark(#fbfaf5,#1a1810);--glow:light-dark(#ffffff,#3a3420);--ink:light-dark(#2a2416,#f8f0dc);--mut:light-dark(#6c6146,#d4c8a6);--panel:light-dark(#ffffffd9,#26221799);--rule:light-dark(#b8892a,#e3bd5c);--line:light-dark(#e8dfc6,#3e3726);--acc:light-dark(#9c6f12,#e3bd5c);--accInk:light-dark(#ffffff,#1a1810);--grain:.06}
+[data-style=pentecostes]{--bg:#5a1208;--glow:#b5431a;--ink:#fff3e4;--mut:#f0c8ae;--panel:#5f150acc;--rule:#ffc24d;--line:#8a3219;--acc:#ffc24d;--accInk:#4a0d05}
+[data-style=santa]{--bg:#2a0810;--glow:#64141f;--ink:#f8ecec;--mut:#d9b9bc;--panel:#380c16cc;--rule:#d8a24e;--line:#5c2230;--acc:#d8a24e;--accInk:#2a0810}
+[data-style=mariano]{--bg:#0d2350;--glow:#2a56a8;--ink:#f2f6ff;--mut:#b9caea;--panel:#143069cc;--rule:#f0cf7a;--line:#2c4c8c;--acc:#f0cf7a;--accInk:#0d2350}
+[data-style=difuntos]{--bg:#14121e;--glow:#4a3024;--ink:#f6f0e6;--mut:#c9bfb4;--panel:#1f1c2bcc;--rule:#f39a2e;--line:#403950;--acc:#f39a2e;--accInk:#1a1208}
+[data-style=ordinario]{--bg:#10362a;--glow:#1f5a45;--ink:#eef6f0;--mut:#b6d3c3;--panel:#154434cc;--rule:#e6c66f;--line:#2b5d4b;--acc:#e6c66f;--accInk:#10362a}
 
-h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.005em}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -48,11 +78,11 @@ button{cursor:pointer}
 .pic svg{width:100%;max-width:340px;height:auto;max-height:44vh}
 .hero h1{font-size:clamp(46px,7vw,76px)}
 .when{font-size:19px;color:var(--mut);margin:10px 0 2px}
-.today{font-family:"IM Fell English",Georgia,serif;font-size:clamp(25px,3.2vw,32px);margin:14px 0 2px;line-height:1.15}
+.today{font-family:var(--fh);font-size:clamp(25px,3.2vw,32px);margin:14px 0 2px;line-height:1.15}
 .note{color:var(--mut);margin:6px 0;font-size:17px}
-ol.mys{margin:12px 0 22px;padding:0;list-style:none;counter-reset:m;font-family:Alegreya,Georgia,serif;font-size:18px}
+ol.mys{margin:12px 0 22px;padding:0;list-style:none;counter-reset:m;font-family:var(--ft);font-size:18px}
 ol.mys li{counter-increment:m;display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:5px 0;border-bottom:1px solid var(--line)}
-ol.mys li::before{content:counter(m);font-family:"IM Fell English",serif;color:var(--rule);font-size:20px;line-height:1.3}
+ol.mys li::before{content:counter(m);font-family:var(--fh);color:var(--rule);font-size:20px;line-height:1.3}
 .big{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:58px;border:0;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:19px;padding:12px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -12px rgba(0,0,0,.7)}
 .big:active{transform:translateY(1px)}
 .ghost{min-height:46px;border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:8px 16px;font-weight:700}
@@ -71,7 +101,7 @@ input[type=text],select{width:100%;min-height:46px;font-size:16px;border:1.5px s
 select option{background:var(--bg);color:var(--ink)}
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pick{min-height:66px;border:1.5px solid var(--line);border-radius:10px;background:transparent;text-align:left;padding:8px 12px;line-height:1.2}
-.pick b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:21px}
+.pick b{display:block;font-family:var(--fh);font-weight:400;font-size:21px}
 .pick span{font-size:14px;color:var(--mut)}
 .pick.today{border-color:var(--rule)}
 .tog{display:flex;align-items:center;gap:12px;min-height:46px;margin:4px 0;font-weight:700;font-size:16px}
@@ -79,51 +109,83 @@ select option{background:var(--bg);color:var(--ink)}
 .tog small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 .df .big{margin-top:16px;max-width:none}
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.skins{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 14px}
+.tabs button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:transparent;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.tam{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:12px;text-align:center}
+.tam button{min-height:48px;min-width:64px;border:1.5px solid var(--line);border-radius:10px;background:transparent;font-weight:700;font-size:20px}
+.muestra{font-family:var(--ft);font-size:calc(19px*var(--fs));line-height:1.36;height:5.4em;overflow:hidden;margin:0 0 12px!important;color:var(--ink)!important}
+.skin.letra b{font-family:var(--fh);font-size:24px}.skin.letra i{display:block;font-family:var(--ft);font-size:16px;line-height:1.25;margin:2px 0 4px}
+.skin.fondo{position:relative;overflow:hidden;min-height:104px;background:radial-gradient(ellipse at 50% 25%,var(--glow),var(--bg) 75%);color:var(--ink)}
+.skin.fondo svg{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:.9}
+.skin.fondo b,.skin.fondo span{position:relative;text-shadow:0 1px 4px var(--bg)}
+.skin.on{border-color:var(--rule);box-shadow:inset 0 0 0 1.5px var(--rule)}
 .skin{border:1.5px solid var(--line);border-radius:10px;background:transparent;padding:10px 12px 12px;text-align:left;min-height:44px}
 .skin svg{display:block;width:100%;height:40px}
-.skin b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:20px;margin-top:4px}
+.skin b{display:block;font-family:var(--fh);font-weight:400;font-size:20px;margin-top:4px}
 .skin span{font-size:14px;color:var(--mut)}
 .skin.on{border-color:var(--rule);box-shadow:inset 0 0 0 1.5px var(--rule)}
 
 /* Rezo */
-#pray{height:100%;display:grid;grid-template-rows:auto minmax(0,31vh) minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ros" "card" "chips" "bar"}
-.ptop{grid-area:top;display:flex;align-items:center;gap:8px;padding:10px max(14px,3vw) 2px}
-.ptop .t{flex:1;line-height:1.15}
-.ptop .t b{display:block;font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:23px}
-.ptop .t span{font-size:14px;color:var(--mut)}
-.ib{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:10px;font-weight:700;padding:0 10px}
-.ros{grid-area:ros;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ros svg{height:100%;width:100%;max-width:440px;min-height:0;flex:1}
-.cnt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-size:15px;color:var(--mut);padding:2px 0 0}
-.cnt b{color:var(--ink);font-weight:700}
-.card{grid-area:card;overflow:auto;margin:8px max(12px,2vw) 0;background:var(--panel);border-radius:8px;padding:20px clamp(18px,3.4vw,34px) 22px;box-shadow:inset 0 0 0 1px var(--rule),inset 0 0 0 5px transparent,inset 0 0 0 6px color-mix(in srgb,var(--rule) 45%,transparent),0 20px 40px -24px rgba(0,0,0,.6);-webkit-overflow-scrolling:touch}
-.sec{font-size:15px;color:var(--rule);margin:0 0 4px;font-weight:700}
-.card h2{font-size:calc(36px*var(--fs));margin-bottom:12px}
-.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 14px}
-.prog i{display:block;height:100%;background:var(--rule);transition:width .25s}
-.txt{font-family:Alegreya,Georgia,serif;font-size:calc(clamp(20px,2.2vw,23px)*var(--fs));line-height:1.65;max-width:38em}
-.txt p{margin:0 0 .7em}
-.who{display:block;font-family:"Alegreya Sans",sans-serif;font-size:14px;font-weight:700;color:var(--mut)}
+#pray{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) clamp(234px,29vh,330px) auto auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ros" "card" "chips" "bar"}
+.ptop{grid-area:top;display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;gap:0 8px;padding:8px max(14px,3vw) 0;position:relative;z-index:3}
+#psub{font-size:16px;font-weight:700;color:var(--rule);line-height:1.2}
+#ptitle{grid-column:1/-1;text-align:center;font-family:var(--fh);font-weight:400;font-size:23px;line-height:1.12;margin-top:6px;text-wrap:balance}
+.ib{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:10px;font-weight:700;padding:0 8px}
+.pop{position:absolute;right:max(14px,3vw);top:58px;background:var(--bg);border-radius:12px;padding:8px;box-shadow:inset 0 0 0 1px var(--rule),0 16px 34px -10px rgba(0,0,0,.75);display:grid;gap:6px}
+.pop button{min-height:48px;min-width:64px;border:0;border-radius:8px;background:transparent;font-weight:700;padding:8px 16px;text-align:left}
+.pop button:hover{background:color-mix(in srgb,var(--rule) 18%,transparent)}
+#popA{grid-auto-flow:column}#popA button{text-align:center;font-size:19px;border:1.5px solid var(--line)}
+.ros{grid-area:ros;position:relative;min-height:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#rosSvg{position:absolute;inset:0;--m:linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
+#rosSvg svg{display:block;width:100%;height:100%}
+#rosSvg .b,#rosSvg .ln{transition:transform .2s,opacity .5s}
+#rosSvg svg:not(.fly) .far{opacity:.3}
+.lab{position:absolute;pointer-events:none;text-align:center;transition:opacity .3s}.lab.off{opacity:0;transition:none}
+.lab.side{text-align:left}
+.lab h2{font-size:clamp(25px,3.6vh,34px)}
+.lab p{margin:4px 0 0;font-family:var(--fh);font-size:24px;line-height:1;color:var(--mut)}
+.lab p b{font-weight:400;font-size:clamp(46px,7.5vh,68px);color:var(--rule)}
+.mini{position:absolute;top:6px;right:max(8px,2vw);width:52px;height:74px;padding:4px;border:0;border-radius:10px;background:transparent}
+.mini.izq{right:auto;left:max(8px,2vw)}
+.mini svg{display:block;width:100%;height:100%}
+.mini circle,.mini path{fill:var(--mut);opacity:.4}
+.mini .ch{fill:none;stroke:var(--mut);stroke-width:4}
+.mini .dn{fill:var(--rule);opacity:1}.mini .cur{fill:var(--ink);opacity:1}
+@media(max-height:700px) and (max-width:899px){#ptitle{font-size:20px;margin-top:3px}.mini{width:42px;height:60px;top:0;right:4px;padding:3px}.mini.izq{right:auto;left:4px}.lab h2{font-size:22px}.lab p b{font-size:40px}.lab p{font-size:20px;margin-top:0}}
+#full{cursor:pointer}
+#full>div{background:none;box-shadow:none;padding:0;max-width:560px;height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#full{background:var(--bg)}
+#full h3{margin:0}#full p{margin:0;color:var(--mut)}
+#fullSvg{flex:1;min-height:0;width:100%}#fullSvg svg{display:block;width:100%;height:100%}
+.card{grid-area:card;overflow:auto;margin:4px max(12px,2vw) 0;background:var(--panel);border-radius:8px;padding:14px clamp(16px,3.4vw,34px);box-shadow:inset 0 0 0 1px var(--rule),0 20px 40px -24px rgba(0,0,0,.6);-webkit-overflow-scrolling:touch}
+.txt{font-family:var(--ft);font-size:calc(clamp(19px,2.2vw,23px)*var(--fs));line-height:1.42;max-width:38em}
+.txt p{margin:0 0 .5em}.txt p:last-child{margin:0}
+.who{margin-right:.45em;font-family:var(--fu);font-size:14px;font-weight:700;color:var(--mut)}
 .resp{font-style:italic}
-.extra{font-family:"Alegreya Sans",sans-serif;font-size:calc(16px*var(--fs));color:var(--mut);margin:0 0 12px}
-.mist{font-size:calc(clamp(30px,3.8vw,38px)*var(--fs));font-family:"IM Fell English",Georgia,serif;line-height:1.12;margin:2px 0 10px}
+.extra{font-family:var(--fu);font-size:calc(16px*var(--fs));color:var(--mut);margin:0 0 12px}
+.mist{font-size:calc(clamp(26px,3.8vw,38px)*var(--fs));font-family:var(--fh);line-height:1.12;margin:2px 0 10px}
 .cit{font-style:italic;color:var(--mut)}
 .lit{list-style:none;margin:0;padding:0}
 .lit li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 16px;padding:7px 0;border-bottom:1px solid var(--line)}
 .lit li:last-child{border:0}
 .lit .r{color:var(--mut);font-style:italic}
 @media(max-width:520px){.lit li{grid-template-columns:minmax(0,1fr)}.lit .r{padding-left:1em}}
+@media(max-width:899px){.card{padding:10px 16px}.txt{line-height:1.36}.card .extra{font-size:calc(15px*var(--fs));line-height:1.3;margin:0 0 4px}}
+@media(max-width:385px){.txt{font-size:calc(18px*var(--fs))}}
+@media(max-width:899px){[data-font=cursiva] .txt{font-size:calc(17px*var(--fs))}}
 .chips{grid-area:chips;display:flex;gap:6px;overflow-x:auto;padding:10px max(12px,2vw) 2px;scrollbar-width:none}
 .chips button{flex:none;min-height:40px;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
-.chips button.on{border-color:var(--rule);color:var(--rule)}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 .bar{grid-area:bar;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px max(12px,2vw) calc(10px + env(safe-area-inset-bottom,0px))}
 .bar .back{min-height:60px;min-width:90px;border:1.5px solid var(--line);background:transparent;border-radius:14px;font-weight:700;font-size:17px}
 .bar .next{min-height:60px;border:0;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -12px rgba(0,0,0,.7)}
 .bar button:disabled{opacity:.35}
 @media(min-width:900px){
- #pray{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "ros card" "ros chips" "bar bar"}
- .ros{padding:10px 24px}
- .card{margin:8px max(16px,3vw) 0 0}
+ #pray{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "ros card" "ros chips" "bar bar"}
+ #ptitle{font-size:30px}
+ .card{margin:12px max(16px,3vw) 0 0;padding-top:24px}.txt{line-height:1.6}
  .chips{padding-left:0}
  .bar{max-width:760px;width:100%;justify-self:center}
 }
@@ -131,21 +193,26 @@ select option{background:var(--bg);color:var(--ink)}
 .b{transform-box:fill-box;transform-origin:center;transition:transform .2s}
 .b.cur{transform:scale(1.28)}
 .b.bx.cur{transform:scale(1.06)}
+#rosSvg .b.cur{transform:scale(1.16)}#rosSvg .b.bx.cur{transform:scale(1.06)}
+.b .vl{fill:var(--bg);opacity:0;transition:opacity .2s}
+#rosSvg .b:not(.dn):not(.cur) .vl,#fullSvg .b:not(.dn):not(.cur) .vl{opacity:.58}
+#rosSvg .rg,#fullSvg .rg{display:none}
 .b .rg{fill:none;stroke:var(--rule);stroke-width:1.4;opacity:0}
 .b.dn .rg{opacity:.95}
 .halo{transition:transform .25s}
 @keyframes pulse{50%{opacity:.35}}
-#halo{animation:pulse 2.2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){#halo{animation:none}.b,.halo,.prog i{transition:none}}
+.halo{animation:pulse 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.halo{animation:none}.b,.b .vl,.halo{transition:none}}
 /* Fin y diálogo */
 #done{min-height:100%;display:grid;place-items:center;text-align:center;padding:32px 16px}
 #done h1{font-size:clamp(44px,7vw,66px);margin:10px 0}
-#done p{font-size:19px;max-width:32em;margin:8px auto;font-family:Alegreya,serif}
+#done p{font-size:19px;max-width:32em;margin:8px auto;font-family:var(--ft)}
 .tot{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin:24px 0 28px}
 .tot div{font-size:16px;color:var(--mut)}
-.tot b{display:block;font-size:52px;font-family:"IM Fell English",serif;font-weight:400;color:var(--rule);line-height:1}
+.tot b{display:block;font-size:52px;font-family:var(--fh);font-weight:400;color:var(--rule);line-height:1}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:9}
 .dlg>div{background:var(--bg);color:var(--ink);border-radius:12px;padding:24px;max-width:380px;width:100%;box-shadow:inset 0 0 0 1px var(--rule)}
+.dlg>div{max-height:calc(100dvh - 32px);overflow:auto}#skinDlg .row{position:sticky;bottom:-24px;margin:14px -24px -24px;padding:12px 24px;background:var(--bg)}
 .dlg h3{font-size:30px;margin-bottom:8px}
 .dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .dlg .row button{min-height:48px;border-radius:10px;padding:8px 18px;font-weight:700}
@@ -155,6 +222,8 @@ select option{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body data-style="clasico">
+
+<div id="bg" aria-hidden="true"></div>
 
 <main id="start">
  <div class="wrap">
@@ -176,9 +245,9 @@ select option{background:var(--bg);color:var(--ink)}
   <section class="more">
    <h2>Otras formas de rezar</h2>
    <div class="box wide">
-    <h3>Elige tu rosario</h3>
-    <p>Las cuentas grandes (Padre Nuestro y Gloria) van en otro color. Tu elección se guarda.</p>
-    <div class="skins" id="skins"></div>
+    <h3>Ponlo a tu gusto</h3>
+    <p>Elige el rosario, la letra y el fondo. Tu elección se guarda.</p>
+    <div id="looks"></div>
    </div>
    <div class="grid">
     <div class="box df">
@@ -199,17 +268,6 @@ select option{background:var(--bg);color:var(--ink)}
     </div>
     <div class="box">
      <h3>Ajustes</h3>
-     <label class="f" for="style">Estilo</label>
-     <select id="style">
-      <option value="auto">Automático (según la fecha)</option>
-      <option value="navidad">Navidad</option>
-      <option value="adviento">Adviento</option>
-      <option value="cuaresma">Cuaresma</option>
-      <option value="pascua">Pascua</option>
-      <option value="ordinario">Tiempo ordinario</option>
-      <option value="guadalupe">Guadalupano</option>
-      <option value="clasico">Clásico</option>
-     </select>
      <label class="f" for="intent">Intención (opcional)</label>
      <input type="text" id="intent" placeholder="¿Por quién o por qué lo ofreces?" autocomplete="off">
      <label class="tog"><input type="checkbox" id="oc" checked><span>Acto de contrición<small>Al inicio, después de la señal de la cruz</small></span></label>
@@ -224,18 +282,19 @@ select option{background:var(--bg);color:var(--ink)}
 <main id="pray" hidden>
  <div class="ptop">
   <button class="ib" id="menu" type="button" aria-label="Volver al inicio">‹</button>
-  <div class="t"><b id="ptitle">Misterios</b><span id="psub"></span></div>
-  <button class="ib" id="skinBtn" type="button" aria-label="Cambiar rosario">Rosario</button>
-  <button class="ib" id="fsm" type="button" aria-label="Letra más chica">A−</button>
-  <button class="ib" id="fsp" type="button" aria-label="Letra más grande">A+</button>
-  <button class="ib" id="reset" type="button" aria-label="Reiniciar">↺</button>
+  <span id="psub"></span>
+  <button class="ib" id="aaBtn" type="button" aria-label="Tamaño de letra" aria-expanded="false" aria-controls="popA">Aa</button>
+  <button class="ib" id="moreBtn" type="button" aria-label="Más opciones" aria-expanded="false" aria-controls="popM">⋯</button>
+  <div id="ptitle">Misterios</div>
+  <div class="pop" id="popA" hidden><button id="fsm" type="button" aria-label="Letra más chica">A−</button><button id="fsp" type="button" aria-label="Letra más grande">A+</button><button id="letraBtn" type="button">Estilo</button></div>
+  <div class="pop" id="popM" hidden><button id="skinBtn" type="button">Rosario, letra y fondo</button><button id="reset" type="button">Reiniciar</button></div>
  </div>
  <div class="ros" id="ros" title="Toca el rosario para avanzar">
-  <div id="rosSvg" style="flex:1;min-height:0;width:100%;display:flex;justify-content:center"></div>
+  <div id="rosSvg"></div>
+  <div class="lab" id="lab" aria-live="polite"><h2 id="st"></h2><p id="num"></p></div>
+  <button class="mini" id="mini" type="button" aria-label="Ver el rosario completo" title="Ver el rosario completo"></button>
  </div>
  <article class="card" id="card" aria-live="polite">
-  <p class="sec" id="sec"></p>
-  <h2 id="st"></h2>
   <div class="txt" id="txt"></div>
  </article>
  <nav class="chips" id="chips" aria-label="Ir a"></nav>
@@ -262,10 +321,14 @@ select option{background:var(--bg);color:var(--ink)}
  </div>
 </div>
 
+<div class="dlg" id="full" hidden role="dialog" aria-modal="true" aria-labelledby="fullT" tabindex="-1">
+ <div><h3 id="fullT"></h3><div id="fullSvg"></div><p>Toca para regresar</p></div>
+</div>
+
 <div class="dlg" id="skinDlg" hidden role="dialog" aria-modal="true" aria-labelledby="skinT">
  <div style="max-width:520px">
-  <h3 id="skinT">Elige tu rosario</h3>
-  <div class="skins" id="skins2"></div>
+  <h3 id="skinT">Ponlo a tu gusto</h3>
+  <div id="looks2"></div>
   <div class="row"><button class="ok" id="skinOk" type="button">Listo</button></div>
  </div>
 </div>
@@ -356,15 +419,23 @@ function special(t){
  if(m===4)return 'Mayo es el mes de María.';
  return '';
 }
-function autoStyle(s,t){if(t.getMonth()===11&&t.getDate()===12)return'guadalupe';if(s.k==='adviento'&&t.getMonth()===11&&t.getDate()>=17)return'navidad';return s.k}
+function autoStyle(s,t){
+ const E=easter(t.getFullYear()),f=t.getMonth()+1+'-'+t.getDate();
+ if(t>=addD(E,-7)&&t<E)return'santa';
+ if(same(t,addD(E,49)))return'pentecostes';
+ return{'12-12':'guadalupe','11-2':'difuntos','12-8':'mariano','8-15':'mariano','8-22':'mariano','9-8':'mariano','10-7':'mariano'}[f]||s.k;
+}
 const today=()=>{const n=new Date();return D(n.getFullYear(),n.getMonth(),n.getDate())};
 const dayKey=t=>`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;
 
 /* Estado */
-const DEF={mode:'dia',set:'',style:'auto',contri:true,lit:true,papa:false,dname:'',dg:'el',dset:'hoy',intent:'',fs:1,skin:'madera'};
+const DEF={mode:'dia',set:'',style:'auto',contri:true,lit:true,papa:false,dname:'',dg:'el',dset:'hoy',intent:'',fs:1,skin:'madera',font:'clasica',anim:true};
 let st={screen:'start',cfg:{...DEF},step:0,day:'',S:null};
 let steps=[];
-const T=today(),SEA=season(T),SET_HOY=DAYSET[T.getDay()];
+let T=today(),SEA=season(T),SET_HOY=DAYSET[T.getDay()],lastAct=Date.now();
+function newDay(){const n=today();if(same(n,T))return false;T=n;SEA=season(T);SET_HOY=DAYSET[T.getDay()];applyStyle();return true}
+/* Si cambió el día: actualiza el inicio; un rosario en curso solo se cierra si lleva horas sin moverse */
+function checkDay(){if(!newDay())return;if(st.screen==='pray'&&Date.now()-lastAct<3*36e5){save();return}st.S=null;['dlg','skinDlg','full'].forEach(x=>$('#'+x).hidden=true);closePops();show('start')}
 
 function dale(c){
  const nm=c.dname.trim(),p={el:'él',ella:'ella',ellos:'ellos'}[c.dg]||'él';
@@ -412,11 +483,15 @@ const POS={};
 })();
 /* Rosario dibujado */
 const SKINS={
- madera:{n:'Madera',d:'Madera clara con cuentas de nogal',s:{c:['#f6d6a8','#bf8146','#5e3214'],sh:'r'},L:{c:['#b0703f','#5b2d12','#1e0d05'],sh:'r'},mt:['#fbe9b5','#b98b3b','#4e3308'],ch:'#a88444',co:'#4a300a'},
+ madera:{n:'Madera',d:'Madera clara con cuentas de nogal',s:{c:['#f6d6a8','#bf8146','#5e3214'],sh:'w'},L:{c:['#b0703f','#5b2d12','#1e0d05'],sh:'w'},mt:['#fbe9b5','#b98b3b','#4e3308'],ch:'#a88444',co:'#4a300a'},
  joya:{n:'Joyita',d:'Perlas con rubíes y oro',s:{c:['#ffffff','#f3ebe3','#ad9e8e'],sh:'r'},L:{c:['#ffb3bc','#c8122f','#43030e'],sh:'f'},mt:['#fff6c4','#dcad3c','#6a4a09'],ch:'#d6a93e',co:'#6a4a09'},
  cristal:{n:'Cristal',d:'Cristal azul con amatista',s:{c:['#ffffff','#c2e8fb','#3a83bd'],sh:'f',op:.9},L:{c:['#f6e6ff','#9d5fe6','#341063'],sh:'f',op:.92},mt:['#ffffff','#cdd4de','#5a6574'],ch:'#bcc5d1',co:'#3e4856'},
  plata:{n:'Plata',d:'Plata con lapislázuli',s:{c:['#ffffff','#d6dce3','#5c6775'],sh:'r'},L:{c:['#aac6ff','#2346a6','#091947'],sh:'r'},mt:['#ffffff','#d6dce3','#5c6775'],ch:'#aab3bf',co:'#3e4856'},
- rosa:{n:'Rosa mística',d:'Cuarzo rosa con granate',s:{c:['#fff6f8','#f3b8c6','#a3475f'],sh:'r'},L:{c:['#f28aa0','#8d1634','#30030d'],sh:'f'},mt:['#fff6c4','#dcad3c','#6a4a09'],ch:'#d6a93e',co:'#6a4a09'},
+ rosa:{n:'Rosa mística',d:'Capullos de rosa tallados',s:{c:['#fff6f8','#f3b8c6','#a3475f'],sh:'p'},L:{c:['#f28aa0','#a81c40','#30030d'],sh:'p'},mt:['#fff6c4','#dcad3c','#6a4a09'],ch:'#d6a93e',co:'#6a4a09'},
+ olivo:{n:'Olivo',d:'Madera de olivo, como los de Tierra Santa',s:{c:['#f3dfae','#c79a55','#6b4519'],sh:'w'},L:{c:['#dba968','#91602a','#3a1f08'],sh:'w'},mt:['#e9c68c','#a87337','#4a2b0e'],ch:'#8a6a3c',co:'#3a1f08'},
+ azabache:{n:'Azabache',d:'Negro brillante con granates y plata',s:{c:['#8b90a0','#23252e','#030306'],sh:'r'},L:{c:['#ff8a8a','#a30f22','#2c0208'],sh:'f'},mt:['#ffffff','#cfd6de','#5c6775'],ch:'#b4bcc8',co:'#2b323c'},
+ jade:{n:'Jade',d:'Jade verde con turquesa y oro',s:{c:['#dcffe9','#4fb588','#0f4a35'],sh:'r'},L:{c:['#c8fbff','#1c9fae','#06404a'],sh:'f'},mt:['#fff6c4','#dcad3c','#6a4a09'],ch:'#d6a93e',co:'#5a3f08'},
+ luna:{n:'Luz de luna',d:'Cuentas claras que parecen brillar',s:{c:['#ffffff','#dcf7e6','#86bfa4'],sh:'l'},L:{c:['#ffffff','#bfe3ff','#5f8fc4'],sh:'l'},mt:['#ffffff','#e3ebf2','#7f8fa3'],ch:'#cfdbe6',co:'#46566a'},
  tema:{n:'Del tiempo',d:'Colores del tiempo litúrgico',s:{c:['#ffffff','var(--ink)','var(--bg)'],sh:'r'},L:{c:['#ffffff','var(--acc)','var(--bg)'],sh:'r'},mt:['#ffffff','var(--rule)','var(--bg)'],ch:'var(--rule)',co:'var(--bg)'}
 };
 const skinOf=()=>SKINS[st.cfg.skin]||SKINS.madera;
@@ -437,10 +512,14 @@ function bead(x,y,r,m,id,pre,key){
   s+=`<polygon points="${i.map(p=>p.map(f1).join(',')).join(' ')}" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>`;
   s+=`<ellipse cx="${f1(x-r*.3)}" cy="${f1(y-r*.42)}" rx="${f1(r*.34)}" ry="${f1(r*.16)}" fill="#fff" opacity=".85" transform="rotate(-25 ${f1(x-r*.3)} ${f1(y-r*.42)})"/>`;
  }else{
+  if(m.sh==='l')s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*1.32)}" fill="${m.c[1]}" opacity=".22"/>`;
   s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="url(#${pre}${id})"${op} stroke="${m.c[2]}" stroke-opacity=".55" stroke-width=".6"/>`;
   s+=`<ellipse cx="${f1(x-r*.32)}" cy="${f1(y-r*.38)}" rx="${f1(r*.36)}" ry="${f1(r*.22)}" fill="#fff" opacity=".8" transform="rotate(-30 ${f1(x-r*.32)} ${f1(y-r*.38)})"/><circle cx="${f1(x+r*.38)}" cy="${f1(y+r*.42)}" r="${f1(r*.2)}" fill="#fff" opacity=".18"/>`;
+  const q=(a,b)=>f1(x+r*a)+' '+f1(y+r*b),st=`fill="none" stroke="${m.c[2]}" stroke-width="${f1(r*.09)}" stroke-linecap="round"`;
+  if(m.sh==='w')s+=`<path d="M${q(-.85,.1)}Q${q(-.1,-.35)} ${q(.88,.05)}M${q(-.7,.5)}Q${q(0,.05)} ${q(.78,.42)}M${q(-.3,.82)}Q${q(.1,.55)} ${q(.45,.75)}" ${st} opacity=".4"/>`;
+  if(m.sh==='p')s+=`<path d="M${q(-.12,-.02)}Q${q(.1,-.3)} ${q(.24,0)}Q${q(.2,.3)} ${q(-.14,.24)}Q${q(-.48,.1)} ${q(-.32,-.28)}Q${q(0,-.62)} ${q(.46,-.3)}M${q(.52,-.12)}Q${q(.66,.46)} ${q(.05,.6)}M${q(-.16,.56)}Q${q(-.74,.42)} ${q(-.66,-.14)}M${q(-.4,.7)}Q${q(.2,1)} ${q(.72,.45)}" ${st} opacity=".6"/>`;
  }
- return s+`<circle class="rg" fill="none" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+2.6)}"/></g>`;
+ return s+`<circle class="rg" fill="none" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+2.6)}"/><circle class="vl" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+.6)}"/></g>`;
 }
 function crossSVG(x,y,sk,pre){
  const parts=`<rect x="${x-4.5}" y="${y-42}" width="9" height="90" rx="1.5"/><rect x="${x-26}" y="${y-24}" width="52" height="9" rx="1.5"/><circle cx="${x}" cy="${y-43}" r="5.6"/><circle cx="${x-27}" cy="${y-19.5}" r="5.6"/><circle cx="${x+27}" cy="${y-19.5}" r="5.6"/><circle cx="${x}" cy="${y+49}" r="5.6"/>`;
@@ -460,7 +539,80 @@ function rosSVG(id){
  for(const b in POS){const[x,y,t]=POS[b];if(t!=='s'&&t!=='L')continue;const r=t==='s'?6.4:9.4;
   sh+=`<circle cx="${f1(x+1.6)}" cy="${f1(y+2.6)}" r="${r}"/>`;
   bs+=bead(x,y,r,t==='s'?sk.s:sk.L,t,pre,b)}
- return `<svg viewBox="0 0 360 ${MY+250}" ${id?`id="${id}"`:''} role="img" aria-label="Rosario de ${sk.n.toLowerCase()}">${defs(sk,pre)}${chain(loop,sk)}${chain(`M${CX} ${MY}V${MY+140}`,sk)}<g fill="#000" opacity=".42" filter="url(#${pre}b)">${sh}</g>${id?`<circle id="halo" class="halo" cx="-60" cy="-60" r="24" fill="url(#${pre}h)"/>`:''}${bs}${medalSVG(CX,MY,sk,pre)}${crossSVG(CX,POS.cruz[1],sk,pre)}</svg>`;
+ return `<svg viewBox="0 0 360 ${MY+250}" ${id?`id="${id}"`:''} role="img" aria-label="Rosario de ${sk.n.toLowerCase()}">${defs(sk,pre)}${chain(loop,sk)}${chain(`M${CX} ${MY}V${MY+140}`,sk)}<g fill="#000" opacity=".42" filter="url(#${pre}b)">${sh}</g>${id?`<circle class="halo" cx="-60" cy="-60" r="24" fill="url(#${pre}h)"/>`:''}${bs}${medalSVG(CX,MY,sk,pre)}${crossSVG(CX,POS.cruz[1],sk,pre)}</svg>`;
+}
+/* Un solo rosario, con forma de gota, y una cámara que lo recorre misterio por misterio */
+const WP={},WR=16.5,WL=23;let WLINE='';
+(()=>{
+ const H=[[0,0],[-38,-55],[-62,-135],[-105,-215],[-180,-285],[-275,-335],[-325,-425],[-335,-530],[-300,-635],[-235,-725],[-120,-815],[0,-845]];
+ const C=H.concat(H.slice(0,-1).reverse().map(([x,y])=>[-x,y])),P=[];let len=0;
+ for(let i=0;i<C.length-1;i++){const a=C[Math.max(0,i-1)],b=C[i],c=C[i+1],d=C[Math.min(C.length-1,i+2)];
+  for(let j=i?1:0;j<=40;j++){const t=j/40,q=n=>.5*(2*b[n]+(c[n]-a[n])*t+(2*a[n]-5*b[n]+4*c[n]-d[n])*t*t+(3*b[n]-a[n]-3*c[n]+d[n])*t*t*t),x=q(0),y=q(1),l=P[P.length-1];if(l)len+=Math.hypot(x-l[0],y-l[1]);P.push([x,y,len])}}
+ WP.medal=[0,0,50,'m'];
+ for(let k=1;k<55;k++){const p=P.find(q=>q[2]>=len*k/55),L=k%11===0;WP[L?'L'+k/11:`d${Math.floor(k/11)}b${k%11-1}`]=[p[0],p[1],L?WL*2:WR*2,L?'L':'s']}
+ [['p5',64,'L'],['p4',112,'s'],['p3',151,'s'],['p2',190,'s'],['p1',238,'L']].forEach(([id,y,t])=>WP[id]=[0,y,t==='L'?WL*2:WR*2,t]);
+ WP.cruz=[0,347,95,'c'];
+ WLINE='M'+P.filter((_,i)=>i%5===0).map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'L0 0V290';
+})();
+function worldSVG(){
+ const sk=skinOf(),pre='w'+(++uid);let sh='',bs='';
+ for(const id in WP){const[x,y,,t]=WP[id];if(t!=='s'&&t!=='L')continue;const r=t==='s'?WR:WL;
+  sh+=`<circle cx="${f1(x+r*.22)}" cy="${f1(y+r*.34)}" r="${f1(r*1.02)}"/>`;bs+=bead(x,y,r,t==='s'?sk.s:sk.L,t,pre,id)}
+ return `${defs(sk,pre)}<g class="cam"><path d="${WLINE}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="5"/><path d="${WLINE}" fill="none" stroke="${sk.ch}" stroke-width="3.2" stroke-dasharray="4.5 2.6" stroke-linecap="round"/><g fill="#000" opacity=".28">${sh}</g><circle class="halo" r="0" fill="url(#${pre}h)"/>${bs}<g transform="scale(1.4)">${medalSVG(0,0,sk,pre)}</g><g transform="translate(0 ${WP.cruz[1]}) scale(1.6)">${crossSVG(0,0,sk,pre)}</g></g>`;
+}
+const viewOf=sec=>sec[0]==='m'?sec:'colgante';
+const idsOf=v=>v==='colgante'?['medal','p5','p4','p3','p2','p1','cruz']:Object.keys(WP).filter(k=>k.startsWith(`d${v[1]-1}b`)).concat(v==='m1'?'medal':'L'+(v[1]-1),v==='m5'?'medal':'L'+v[1]);
+/* Encuadre de cada tramo y lugar de su letrero */
+function frame(v,w,h){
+ const W=Math.min(w,Math.max(440,h*1.2)),m=(w-W)/2,all=v==='todo',P=(all?Object.keys(WP):idsOf(v)).map(k=>WP[k]);
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y,,t]of P){const a=t==='c'?55:t==='s'?WR:WL+3,b=t==='c'?92:a+(t==='m'?5:0);x0=Math.min(x0,x-a);x1=Math.max(x1,x+a);y0=Math.min(y0,y-b);y1=Math.max(y1,y+b)}
+ const top=v==='m3',k=Math.min((h-(top?118:18))/(y1-y0),(W-18)/(x1-x0),1.5),bw=(x1-x0)*k,bh=(y1-y0)*k,g=9;
+ const side={m1:1,m2:0,m3:.5,m4:1,m5:0,colgante:.16,todo:.5}[v],px=m+g+(W-2*g-bw)*side;
+ const py=top?Math.max(h<230?14:30,(h-bh-(h<230?74:120))/2):(h-bh)/2;
+ const c={k,x:x0+(w/2-px)/k,y:y0+(h/2-py)/k};
+ const box=(l,r,y,s='')=>c.lab=`left:${f1(l)}px;width:${f1(r-l)}px;top:${f1(y)}px;transform:translateY(-50%);${s}`;
+ /* El letrero nunca pisa el lado opuesto del rosario */
+ const X=x=>(x-c.x)*k+w/2,R=Math.min(m+W-10,v==='m2'?X(290):1e9),Lf=Math.max(m+10,v==='m4'?X(-290):0),sm=h<250;
+ if(v==='m1')box(Lf,px+bw-100*k,py+bh*.72);
+ else if(v==='m5')box(px+100*k,R,py+bh*.72);
+ else if(v==='m2')box(px+bw-(sm?0:20)*k,R,h*(sm?.47:.53));
+ else if(v==='m4')box(Lf,px+(sm?0:20)*k,h*(sm?.47:.53));
+ else if(top)box(px+bw*.2,px+bw*.8,py+Math.max(bh*.62,60)+(sm?32:58));
+ else if(!all)box(px+bw/2+62*k,R,h*.5,'text-align:left');
+ return c;
+}
+let cam=null,camV='',world=false,raf=0,rw=0,rh=0;
+function resetCam(){cancelAnimationFrame(raf);world=false;cam=null;camV=''}
+function setCam(c,w,h){cam=c;const g=$('#rosSvg .cam');g&&g.setAttribute('transform',`translate(${f1(w/2)} ${f1(h/2)}) scale(${c.k.toFixed(4)}) translate(${(-c.x).toFixed(2)} ${(-c.y).toFixed(2)})`)}
+function look(v){
+ const box=$('#rosSvg'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ if(!world){box.innerHTML=`<svg aria-hidden="true">${worldSVG()}</svg>`;world=true;if(cam)setCam(cam,w,h)}
+ const resized=w!==rw||h!==rh,moved=v!==camV,svg=box.firstElementChild;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);rw=w;rh=h;
+ const near=new Set(idsOf(v));for(const e of box.querySelectorAll('[data-b]'))e.classList.toggle('far',!near.has(e.dataset.b));
+ if(!moved&&!resized){if(!svg.classList.contains('fly'))setCam(cam,w,h);return}
+ const to=frame(v,w,h),lab=$('#lab'),end=()=>{svg.classList.remove('fly');lab.classList.remove('off')};
+ cancelAnimationFrame(raf);camV=v;lab.style.cssText=to.lab;$('#mini').classList.toggle('izq',v==='m4'||v==='m5');
+ if(!moved||matchMedia('(prefers-reduced-motion:reduce)').matches){setCam(to,w,h);end();return}
+ const from=cam||frame('todo',w,h),far=frame('todo',w,h).k,mid=Math.min(1,far*1.7/Math.sqrt(from.k*to.k)),dur=cam?1700:1300,ini=cam;
+ svg.classList.add('fly');lab.classList.add('off');setCam(from,w,h);let t0=0;
+ /* Sube, avanza y baja: la escala se aleja a la mitad del camino */
+ const tick=now=>{t0=t0||now;const t=Math.min(1,(now-t0)/dur),e=t*t*t*(t*(6*t-15)+10),dip=ini?Math.pow(mid,Math.sin(Math.PI*t)**2):1;
+  setCam({x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,k:Math.exp(Math.log(from.k)*(1-e)+Math.log(to.k)*e)*dip},w,h);
+  if(t>.75)lab.classList.remove('off');if(t<1)raf=requestAnimationFrame(tick);else end()};
+ raf=requestAnimationFrame(tick);
+}
+function drawMini(){
+ let s=`<path class="ch" d="${WLINE}" style="stroke-width:9"/>`;
+ for(const b in WP){const[x,y,,t]=WP[b];s+=t==='c'?`<path data-b="cruz" d="M-16 ${y-85}h32v42h48v32h-48v92h-32v-92h-48v-32h48z"/>`:`<circle data-b="${b}" cx="${f1(x)}" cy="${f1(y)}" r="${t==='s'?21:33}"/>`}
+ $('#mini').innerHTML=`<svg viewBox="-370 -885 740 1330" aria-hidden="true">${s}</svg>`;
+}
+/* Marca lo rezado y la cuenta actual */
+function mark(root,pos){
+ const s=steps[st.step],first={};steps.forEach((x,i)=>{if(!(x.bead in first))first[x.bead]=i});
+ for(const e of document.querySelectorAll(root+' [data-b]')){const k=e.dataset.b;e.classList.toggle('cur',k===s.bead);e.classList.toggle('dn',k!==s.bead&&first[k]<st.step)}
+ const H=document.querySelector(root+' .halo'),p=pos&&pos[s.bead];
+ if(H&&p){H.setAttribute('cx',p[0]);H.setAttribute('cy',p[1]);H.setAttribute('r',p[2])}
 }
 function strand(k){
  const sk=SKINS[k],pre='q'+(++uid);let sh='',bs='';
@@ -469,7 +621,7 @@ function strand(k){
 }
 function art(style){
  if(style==='navidad')return `<svg viewBox="0 0 120 120" style="position:absolute;top:0;right:4%;width:min(24%,104px)"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6d0" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#sg)"/><path d="M60 8l7 38 38 14-38 8-7 44-7-44-38-8 38-14z" fill="var(--rule)"/><path d="M60 30l3 22 22 8-22 4-3 26-3-26-22-4 22-8z" fill="#fff6d0" opacity=".7"/></svg>`;
- if(style==='adviento'){const w=SEA.k==='adviento'?SEA.w:4,cl=['#7d4cc0','#7d4cc0','#e9a9c6','#7d4cc0'];return `<svg viewBox="0 0 140 90" style="position:absolute;top:0;right:2%;width:min(32%,136px)"><ellipse cx="70" cy="72" rx="60" ry="13" fill="none" stroke="#2f6b3c" stroke-width="11"/><ellipse cx="70" cy="70" rx="60" ry="13" fill="none" stroke="#4f8a5b" stroke-width="6" stroke-dasharray="3 4"/>${[22,52,88,118].map((x,i)=>`<rect x="${x-5}" y="${36+(i%2)*6}" width="10" height="${30-(i%2)*6}" rx="2" fill="${cl[i]}"/>${i<w?`<path d="M${x} ${21+(i%2)*6}q6 8 0 13q-6-5 0-13z" fill="#ffd36b"/>`:''}`).join('')}</svg>`}
+ if(style==='adviento'){const w=SEA.k==='adviento'?SEA.w:4,cl=['#7d4cc0','#7d4cc0','#e9a9c6','#7d4cc0'];return `<svg viewBox="0 0 140 90" style="position:absolute;top:0;right:0;width:min(25%,110px)"><ellipse cx="70" cy="72" rx="60" ry="13" fill="none" stroke="#2f6b3c" stroke-width="11"/><ellipse cx="70" cy="70" rx="60" ry="13" fill="none" stroke="#4f8a5b" stroke-width="6" stroke-dasharray="3 4"/>${[22,52,88,118].map((x,i)=>`<rect x="${x-5}" y="${36+(i%2)*6}" width="10" height="${30-(i%2)*6}" rx="2" fill="${cl[i]}"/>${i<w?`<path d="M${x} ${21+(i%2)*6}q6 8 0 13q-6-5 0-13z" fill="#ffd36b"/>`:''}`).join('')}</svg>`}
  if(style==='pascua')return `<svg viewBox="0 0 120 80" style="position:absolute;top:0;right:4%;width:min(26%,112px)"><circle cx="60" cy="62" r="28" fill="var(--rule)" opacity=".9"/>${[0,1,2,3,4,5,6].map(i=>{const a=Math.PI+i*Math.PI/6;return `<line x1="${f1(60+36*Math.cos(a))}" y1="${f1(62+36*Math.sin(a))}" x2="${f1(60+50*Math.cos(a))}" y2="${f1(62+50*Math.sin(a))}" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>`}).join('')}</svg>`;
  return '';
 }
@@ -477,10 +629,86 @@ function art(style){
 /* Interfaz */
 const fmtDate=t=>`${DIAS[t.getDay()]} ${t.getDate()} de ${MESES[t.getMonth()]}`;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function styleNow(){return st.cfg.style==='auto'?autoStyle(SEA,T):st.cfg.style}
-function applyStyle(){const v=styleNow();document.body.dataset.style=v;document.body.classList.toggle('stars',v==='guadalupe'||v==='navidad')}
-function drawSkins(){const h=()=>Object.keys(SKINS).map(k=>`<button type="button" class="skin${k===st.cfg.skin?' on':''}" data-skin="${k}" aria-pressed="${k===st.cfg.skin}">${strand(k)}<b>${SKINS[k].n}</b><span>${SKINS[k].d}</span></button>`).join('');$('#skins').innerHTML=h();$('#skins2').innerHTML=h()}
-function setSkin(k){if(!SKINS[k])return;st.cfg.skin=k;drawSkins();$('#pic').innerHTML=rosSVG('')+art(styleNow());if(steps.length&&st.screen==='pray'){$('#rosSvg').innerHTML=rosSVG('rs');draw()}else save()}
+const FONTS={clasica:['Clásica','Como libro antiguo'],solemne:['Solemne','Romana y elegante'],cursiva:['Cursiva','Títulos como a mano'],misal:['Misal antiguo','Títulos góticos'],facil:['Lectura fácil','Clara y muy legible']};
+const FONDOS={adviento:'Adviento',navidad:'Navidad',cuaresma:'Cuaresma',santa:'Semana Santa',pascua:'Pascua',pentecostes:'Pentecostés',ordinario:'Tiempo ordinario',mariano:'Mariano',guadalupe:'Guadalupano',difuntos:'Fieles Difuntos',clasico:'Clásico'};
+function styleNow(){return st.cfg.style!=='auto'?st.cfg.style:st.screen==='pray'&&st.cfg.mode==='difunto'?'difuntos':autoStyle(SEA,T)}
+/* Paisaje de cada tiempo */
+const V='var(--rule)',G1='var(--g1)',G2='var(--g2)';
+const lomas=(a='M0 170V112Q60 84 130 102T270 94T400 106V170Z')=>`<path d="${a}" fill="${G1}"/>`,frente=`<path d="M0 170V140Q90 120 190 137T400 129V170Z" fill="${G2}"/>`;
+const cruzS=(x,y,s,c=G2)=>`<path d="M${x-2*s} ${y}V${y-28*s}H${x-10*s}V${y-32*s}H${x-2*s}V${y-42*s}H${x+2*s}V${y-32*s}H${x+10*s}V${y-28*s}H${x+2*s}V${y}Z" fill="${c}"/>`;
+const flor=(x,y,r,c,d)=>`<g transform="translate(${x} ${y})"><g fill="${c}">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse cy="${-r*.62}" rx="${r*.34}" ry="${r*.45}" transform="rotate(${i*45})"/>`).join('')}</g><circle r="${r*.52}" fill="${d}"/></g>`;
+const rosaS=(x,y,r)=>`<g transform="translate(${x} ${y})"><path d="M${-r*1.5} ${r*.5}Q${-r} ${-r*.3} 0 ${r*.4}Q${r} ${-r*.3} ${r*1.5} ${r*.6}Q${r*.7} ${r*1.3} 0 ${r*.8}Q${-r*.7} ${r*1.3} ${-r*1.5} ${r*.5}Z" fill="#2f7a55"/><circle r="${r}" fill="#b8324f"/><path d="M${-r*.2} 0Q0 ${-r*.5} ${r*.35} 0Q${r*.2} ${r*.5} ${-r*.3} ${r*.35}Q${-r*.8} 0 ${-r*.3} ${-r*.5}Q${r*.4} ${-r*.8} ${r*.7} ${-r*.1}" fill="none" stroke="#f4a3b2" stroke-width="${r*.14}"/></g>`;
+const vela=(x,y,a)=>`<rect x="${x-4}" y="${y-a}" width="8" height="${a}" rx="1.5" fill="#e9dcc3"/><circle cx="${x}" cy="${y-a-9}" r="17" fill="#ffb347" opacity=".2"/><path class="fl" d="M${x} ${y-a-18}q6 9 0 16q-6-7 0-16z" fill="#ffcf5e"/>`;
+const pino=(x,y,s)=>`<path d="M${x} ${y-44*s}l${9*s} ${15*s}h${-4*s}l${9*s} ${14*s}h${-5*s}l${8*s} ${15*s}h${-34*s}l${8*s} ${-15*s}h${-5*s}l${9*s} ${-14*s}h${-4*s}z" fill="${G2}"/>`;
+const casa=(x,y,w,a,d)=>`<path d="M${x} ${y}V${y-a}${d?`A${w/2} ${w/2} 0 0 1 ${x+w} ${y-a}`:`H${x+w}`}V${y}Z" fill="${G2}"/><rect class="tw" x="${x+w/2-1.6}" y="${y-a+5}" width="3.2" height="5" fill="#ffd77a"/>`;
+const llamaS=(x,y,s,o)=>`<path class="fl" d="M${x} ${y}c${-16*s} ${-12*s} ${-9*s} ${-28*s} ${2*s} ${-50*s}c${2*s} ${14*s} ${17*s} ${24*s} ${11*s} ${40*s}c${-2*s} ${7*s} ${-7*s} ${10*s} ${-13*s} ${10*s}z" fill="#ff9a2e" opacity="${o}"/>`;
+const trigo=(x,y,a)=>`<g stroke="${V}" fill="${V}" opacity=".55"><path d="M${x} ${y}q3 ${-a/2} 0 ${-a}" fill="none" stroke-width="1.3"/>${[0,1,2,3].map(i=>`<ellipse cx="${x-3}" cy="${y-a+i*6}" rx="1.8" ry="4" transform="rotate(-24 ${x-3} ${y-a+i*6})"/><ellipse cx="${x+3}" cy="${y-a+i*6}" rx="1.8" ry="4" transform="rotate(24 ${x+3} ${y-a+i*6})"/>`).join('')}</g>`;
+const rayos=(x,y,a,b,n,o)=>{let d='';for(let i=0;i<=n;i++){const t=Math.PI+i*Math.PI/n,r=i%2?b:b*.8;d+=`M${f1(x+a*Math.cos(t))} ${f1(y+a*Math.sin(t))}L${f1(x+r*Math.cos(t))} ${f1(y+r*Math.sin(t))}`}return`<path d="${d}" stroke="${V}" stroke-width="2.4" stroke-linecap="round" opacity="${o}"/>`};
+const SUELO={
+ adviento:()=>lomas()+casa(232,98,16,16)+casa(250,98,20,24,1)+casa(272,98,13,13)+casa(287,99,17,19)+casa(306,101,14,12,1)+frente,
+ navidad:()=>lomas()+[[24,116,.8],[52,112,1.05],[84,110,.75],[322,110,.85],[352,112,1.15],[384,116,.8]].map(p=>pino(...p)).join('')+casa(188,103,24,18)+casa(214,102,14,12)+`<path d="M0 170V140Q90 120 190 137T400 129V170Z" fill="${G2}"/><path d="M0 140Q90 120 190 137T400 129" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`,
+ cuaresma:()=>lomas('M0 170V124Q110 118 200 84Q290 118 400 126V170Z')+cruzS(200,90,1)+frente,
+ santa:()=>rayos(200,92,34,96,16,.16)+lomas('M0 170V124Q110 118 200 80Q290 118 400 126V170Z')+cruzS(200,86,1.2)+cruzS(158,101,.8)+cruzS(242,101,.8)+frente,
+ pascua:()=>`<circle cx="200" cy="104" r="34" fill="${V}" opacity=".45"/>`+rayos(200,104,42,104,18,.35)+lomas()+frente+[[36,140],[70,134],[330,134],[366,132]].map(([x,y])=>flor(x,y,9,'#fff','#f2c14e')).join(''),
+ pentecostes:()=>lomas()+[[20,150,1,.5],[62,146,.7,.4],[104,148,1.1,.45],[150,150,.7,.35],[206,152,.9,.4],[256,148,.7,.35],[300,150,1.15,.5],[346,146,.75,.4],[384,150,1,.5]].map(p=>llamaS(...p)).join('')+frente,
+ ordinario:()=>lomas()+[14,30,44,62,78,318,334,350,368,386].map((x,i)=>trigo(x,142,42+(i*7)%17)).join('')+frente,
+ mariano:()=>lomas()+casa(192,99,16,18)+cruzS(200,82,.28)+frente+[[26,140,9],[54,134,7],[84,133,8],[318,134,8],[348,131,7],[376,134,9]].map(p=>rosaS(...p)).join(''),
+ guadalupe:()=>rayos(200,100,46,112,22,.28)+lomas('M0 170V120Q90 116 200 80Q300 112 400 118V170Z')+[[52,124],[338,122]].map(([x,y])=>`<g fill="#2f7a55"><ellipse cx="${x}" cy="${y}" rx="8" ry="14"/><ellipse cx="${x-10}" cy="${y-13}" rx="6" ry="10" transform="rotate(-28 ${x-10} ${y-13})"/><ellipse cx="${x+9}" cy="${y-15}" rx="6" ry="10" transform="rotate(24 ${x+9} ${y-15})"/></g>`).join('')+frente+[[24,140,8],[90,132,8],[120,134,7],[288,136,7],[312,134,8],[380,132,8]].map(p=>rosaS(...p)).join(''),
+ difuntos:()=>lomas()+[[40,138,30],[62,136,20],[82,134,26],[320,136,26],[342,134,18],[362,132,32]].map(p=>vela(...p)).join('')+frente+[[14,142],[50,138],[74,136],[102,136],[302,137],[332,134],[352,133],[384,133]].map(([x,y],i)=>flor(x,y,8+i%3,'#f08a1d','#ffb52e')).join(''),
+ clasico:()=>lomas()+`<path d="M176 100V74H192V58L200 44L208 58V74H224V100Z" fill="${G2}"/>`+cruzS(200,46,.3)+`<path d="M197 100V90a3 3 0 0 1 6 0V100Z" fill="${V}" opacity=".6"/>`+frente
+};
+const PARTS={adviento:['brasa','#ffe9b0',7],navidad:['nieve','#fff',22],cuaresma:['brasa','#d8b98a',7],santa:['petalo','#a3162c',7],pascua:['brasa','#ffd76a',14],pentecostes:['brasa','#ffb13d',20],ordinario:['hoja','#7fc08d',9],mariano:['petalo','#f0b6c4',9],guadalupe:['petalo','#e0587a',12],difuntos:['petalo','#f08a1d',13],clasico:['brasa','#d7b25a',7]};
+function cielo(v){
+ const est=(x,y,s,i)=>`<path class="${i%2?'tw':''}" style="animation-delay:${-(i*.7)%4}s" d="M${x} ${f1(y-s)}l${f1(s*.22)} ${f1(s*.78)} ${f1(s*.78)} ${f1(s*.22)} ${f1(-s*.78)} ${f1(s*.22)} ${f1(-s*.22)} ${f1(s*.78)} ${f1(-s*.22)} ${f1(-s*.78)} ${f1(-s*.78)} ${f1(-s*.22)} ${f1(s*.78)} ${f1(-s*.22)}z"/>`;
+ let s='';
+ const n={adviento:26,navidad:20,guadalupe:30,mariano:14,difuntos:12}[v]||0;
+ for(let i=0;i<n;i++)s+=est((i*137+31)%400,(i*89+23)%430,2.4+(i*5)%5,i);
+ let o=`<g fill="${V}" opacity=".5">${s}</g>`;
+ if(v==='mariano'){let c='';for(let i=0;i<12;i++){const a=Math.PI*(1+(i+.5)/12);c+=est(f1(200+165*Math.cos(a)),f1(230+185*Math.sin(a)),7,0)}o+=`<g fill="${V}" opacity=".4">${c}</g>`}
+ if(v==='adviento')o+=`<g opacity=".5"><path d="M270 210L262 330H278Z" fill="#ffe9b0" opacity=".16"/>`+`<g fill="#ffe9b0">${est(270,206,17,0)}</g></g>`;
+ return o;
+}
+function drawBg(v){
+ const b=$('#bg');if(b.dataset.v===v)return;b.dataset.v=v;
+ const[t,c,n]=PARTS[v];let p='';
+ for(let i=0;i<n;i++){const d=14+(i*7)%13;p+=`<i class="pz ${t}" style="--x:${(i*61+7)%100}%;--s:${t==='nieve'?3+i%4:t==='brasa'?6+(i*3)%7:8+(i*3)%6}px;--d:${d}s;--w:${-(i*5.3)%d}s;--c:${c};--o:${t==='nieve'?.55:.5}"></i>`}
+ b.innerHTML=`<svg class="cielo" viewBox="0 0 400 440">${cielo(v)}</svg><div class="suelo"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice">${SUELO[v]()}</svg></div>${p}`;
+}
+function applyStyle(){
+ const v=styleNow(),R=document.documentElement;document.body.dataset.style=v;document.body.classList.toggle('quieto',!st.cfg.anim);
+ R.dataset.font=FONTS[st.cfg.font]?st.cfg.font:'clasica';R.style.setProperty('--fs',st.cfg.fs);
+ drawBg(v);$('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
+}
+/* Panel para personalizar: rosario, letra y fondo */
+let tab='rosario';
+function drawSkins(){
+ const c=st.cfg,on=(k,a,b)=>`type="button" data-${k}="${a}" aria-pressed="${a===b}"`,cl=(x,a,b)=>`class="skin ${x}${a===b?' on':''}"`,au=autoStyle(SEA,T);
+ const body={
+  rosario:()=>`<div class="skins">${Object.keys(SKINS).map(k=>`<button ${cl('',k,c.skin)} ${on('skin',k,c.skin)}>${strand(k)}<b>${SKINS[k].n}</b><span>${SKINS[k].d}</span></button>`).join('')}</div>`,
+  letra:()=>`<div class="tam"><button type="button" data-fs="-1" aria-label="Letra más chica">A−</button><span>Tamaño: ${Math.round(c.fs*100)}%</span><button type="button" data-fs="1" aria-label="Letra más grande">A+</button></div><p class="muestra">Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres.</p><div class="skins">${Object.entries(FONTS).map(([k,[n,d]])=>`<button ${cl('letra',k,c.font)} ${on('fuente',k,c.font)} data-font="${k}"><b>${n}</b><i>Dios te salve, María</i><span>${d}</span></button>`).join('')}</div>`,
+  fondo:()=>`<label class="tog"><input type="checkbox" data-anim ${c.anim?'checked':''}><span>Fondo con movimiento<small>Nieve, pétalos, hojas o luces según el tiempo</small></span></label><div class="skins">${[['auto','Automático','Cambia solo. Hoy: '+FONDOS[au]],...Object.entries(FONDOS).map(([k,n])=>[k,n,k===au?'El de hoy':''])].map(([k,n,d])=>{const v=k==='auto'?au:k;return`<button ${cl('fondo',k,c.style)} ${on('fondo',k,c.style)} data-style="${v}"><svg viewBox="0 0 400 170" aria-hidden="true">${SUELO[v]()}</svg><b>${n}</b><span>${d}</span></button>`}).join('')}</div>`
+ }[tab]();
+ const h=`<div class="tabs" role="tablist">${[['rosario','Rosario'],['letra','Letra'],['fondo','Fondo']].map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>${body}`;
+ for(const id of['#looks','#looks2']){
+  const e=$(id),a=document.activeElement,f=e.contains(a)&&['tab','skin','fuente','fondo','fs'].find(k=>k in a.dataset),val=f&&a.dataset[f],an=e.contains(a)&&'anim'in a.dataset;
+  e.innerHTML=id==='#looks2'&&$('#skinDlg').hidden||id==='#looks'&&st.screen!=='start'?'':h;
+  const z=f?e.querySelector(`[data-${f}="${val}"]`):an?e.querySelector('[data-anim]'):null;z&&z.focus({preventScroll:true});
+ }
+}
+function setSize(d){st.cfg.fs=Math.max(.8,Math.min(1.5,+(st.cfg.fs+d*.1).toFixed(1)));applyStyle();save()}
+function onLook(e){
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;drawSkins()}
+ else if(d.skin)setSkin(d.skin);
+ else if(d.fs){setSize(+d.fs);drawSkins()}
+ else if(d.fuente){st.cfg.font=d.fuente;applyStyle();drawSkins();save()}
+ else if(d.fondo){st.cfg.style=d.fondo;applyStyle();drawSkins();if(st.screen==='start')$('#pic').innerHTML=rosSVG('')+art(styleNow());save()}
+}
+function openLooks(t){closePops();tab=t;$('#skinDlg').hidden=false;drawSkins();$('#skinDlg>div').scrollTop=0;$('#skinOk').focus({preventScroll:true})}
+const closeLooks=()=>{$('#skinDlg').hidden=true;drawSkins()};
+/* Apariencia elegida ahora, aunque el rosario a medias se haya guardado con otra */
+const conAspecto=c=>({...DEF,...c,skin:st.cfg.skin,font:st.cfg.font,style:st.cfg.style,fs:st.cfg.fs,anim:st.cfg.anim});
+function setSkin(k){if(!SKINS[k])return;st.cfg.skin=k;drawSkins();$('#pic').innerHTML=rosSVG('')+art(styleNow());if(steps.length&&st.screen==='pray'){world=false;draw()}else save()}
 function drawStart(){
  drawSkins();
  const set=SETS[SET_HOY];
@@ -492,20 +720,19 @@ function drawStart(){
  $('#picks').innerHTML=Object.entries(SETS).map(([k,v])=>`<button type="button" class="pick${k===SET_HOY?' today':''}" data-set="${k}"><b>${v.n}</b><span>${v.dias}${k===SET_HOY?', hoy':''}</span></button>`).join('');
  $('#dset').innerHTML=`<option value="hoy">Los de hoy (${set.n.toLowerCase()})</option>`+Object.entries(SETS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
  const c=st.cfg;
- $('#style').value=c.style;$('#oc').checked=c.contri;$('#ol').checked=c.lit;$('#op').checked=c.papa;
+ $('#oc').checked=c.contri;$('#ol').checked=c.lit;$('#op').checked=c.papa;
  $('#dname').value=c.dname;$('#dg').value=c.dg;$('#dset').value=c.dset;$('#intent').value=c.intent;
  const sn=$('#sunnote');
  if(T.getDay()===0&&['adviento','navidad','cuaresma'].includes(SEA.k)){sn.hidden=false;sn.textContent=SEA.k==='cuaresma'?'Los domingos de Cuaresma hay quien prefiere rezar los misterios dolorosos. Puedes elegirlos abajo.':'Los domingos de Adviento y Navidad hay quien prefiere rezar los misterios gozosos. Puedes elegirlos abajo.'}else sn.hidden=true;
  const cont=$('#cont');
  if(st.S&&st.S.day===dayKey(T)&&st.S.step>0){const s=st.S;cont.hidden=false;$('#contTxt').textContent=`Tienes un rosario a medias. Ibas en ${(s.sec||'ini')[0]==='m'?'el '+where(s.sec).toLowerCase():where(s.sec||'ini').toLowerCase()}.`}else cont.hidden=true;
 }
-function readForm(){const c=st.cfg;c.style=$('#style').value;c.contri=$('#oc').checked;c.lit=$('#ol').checked;c.papa=$('#op').checked;c.dname=$('#dname').value.slice(0,60);c.dg=$('#dg').value;c.dset=$('#dset').value;c.intent=$('#intent').value.slice(0,140)}
-function show(scr){st.screen=scr;['start','pray','done'].forEach(x=>$('#'+x).hidden=x!==scr);document.body.classList.toggle('lock',scr==='pray');if(scr==='start')drawStart();save()}
+function readForm(){const c=st.cfg;c.contri=$('#oc').checked;c.lit=$('#ol').checked;c.papa=$('#op').checked;c.dname=$('#dname').value.slice(0,60);c.dg=$('#dg').value;c.dset=$('#dset').value;c.intent=$('#intent').value.slice(0,140)}
+function show(scr){if(scr==='start')newDay();st.screen=scr;['start','pray','done'].forEach(x=>$('#'+x).hidden=x!==scr);document.body.classList.toggle('lock',scr==='pray');delete document.body.dataset.m;applyStyle();if(scr==='start')drawStart();save()}
 function begin(mode,set){
  readForm();st.cfg.mode=mode;st.cfg.set=set;st.step=0;
  steps=build(st.cfg);
- $('#rosSvg').innerHTML=rosSVG('rs');
- drawChips();show('pray');draw();
+ resetCam();drawMini();drawChips();show('pray');draw();
 }
 function titleOf(c){return c.mode==='difunto'?`Misterios ${SETS[c.set].n}, por ${c.dname.trim()||'un difunto'}`:`Misterios ${SETS[c.set].n}`}
 function drawChips(){
@@ -516,10 +743,12 @@ function where(sec){return sec==='ini'?'El inicio':sec==='fin'?'Las oraciones fi
 function tally(upTo){const t={pn:0,am:0,gl:0};for(let i=0;i<upTo;i++)for(const k in steps[i].cnt)t[k]+=steps[i].cnt[k];return t}
 function draw(){
  const s=steps[st.step],c=st.cfg;
- $('#ptitle').textContent=titleOf(c);
- $('#psub').textContent=where(s.sec);
- $('#sec').textContent=s.lab||(s.sec==='ini'?'Inicio':'Para terminar');
- $('#st').textContent=s.mist?'Contemplamos':s.title;
+ const dec=s.sec[0]==='m',mm=s.title.match(/^(.*) (\d+) de (\d+)$/);
+ $('#psub').textContent=dec?`${s.sec[1]}.º misterio ${SETS[c.set].adj}`:s.sec==='ini'?'Inicio':'Para terminar';
+ $('#ptitle').textContent=dec?SETS[c.set].m[+s.sec[1]-1][0]:titleOf(c);
+ const sub=s.title.split(': ');
+ $('#st').textContent=s.mist?'Contemplamos':mm?mm[1]:sub[0];
+ $('#num').innerHTML=mm?`<b>${mm[2]}</b> de ${mm[3]}`:esc(sub[1]||'');
  let h='';
  if(s.extra)h+=`<p class="extra">${esc(s.extra)}</p>`;
  if(s.mist)h+=`<p class="mist">${esc(s.mist)}</p><p class="cit">${esc(s.cit)}</p><p class="extra">Después de anunciarlo, se reza un Padre Nuestro y diez Avemarías.</p>`;
@@ -528,17 +757,16 @@ function draw(){
  $('#txt').innerHTML=h;$('#card').scrollTop=0;
  $('#back').disabled=st.step===0;
  $('#next').textContent=st.step===steps.length-1?'Terminar':'Siguiente';
- for(const b of document.querySelectorAll('#rs .b'))b.classList.remove('dn','cur');
- const first={};steps.forEach((x,i)=>{if(!(x.bead in first))first[x.bead]=i});
- for(const k in first){if(first[k]<st.step&&k!==s.bead){const e=document.querySelector(`#rs [data-b="${k}"]`);e&&e.classList.add('dn')}}
- const cur=document.querySelector(`#rs [data-b="${s.bead}"]`);
- if(cur){cur.classList.add('cur');const[x,y]=POS[s.bead];const h2=$('#halo');h2.setAttribute('cx',x);h2.setAttribute('cy',y);h2.setAttribute('r',s.bead==='cruz'?40:s.bead==='medal'?30:22)}
+ document.body.dataset.m=dec?s.sec[1]:'0';
+ look(viewOf(s.sec));
+ mark('#rosSvg',WP);mark('#mini');
  for(const b of document.querySelectorAll('#chips button'))b.classList.toggle('on',b.dataset.sec===s.sec);
  const on=document.querySelector('#chips .on');on&&on.scrollIntoView({block:'nearest',inline:'nearest'});
  document.documentElement.style.setProperty('--fs',c.fs);
  save();
 }
 function go(n){
+ lastAct=Date.now();
  if(n>=steps.length){finish();return}
  st.step=Math.max(0,n);draw();
  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
@@ -563,27 +791,39 @@ window.claude?.hot?.snapshot?.(()=>latest);
 $('#go').onclick=()=>begin('dia',SET_HOY);
 $('#godf').onclick=()=>{readForm();begin('difunto',st.cfg.dset==='hoy'?SET_HOY:st.cfg.dset)};
 $('#picks').onclick=e=>{const b=e.target.closest('.pick');if(b)begin('dia',b.dataset.set)};
-$('#contBtn').onclick=()=>{const S=st.S;st.cfg={...DEF,...S.cfg,skin:st.cfg.skin};steps=build(st.cfg);st.step=Math.min(S.step,steps.length-1);$('#rosSvg').innerHTML=rosSVG('rs');drawChips();show('pray');draw()};
-$('#style').onchange=()=>{readForm();applyStyle();drawStart();save()};
+$('#contBtn').onclick=()=>{const S=st.S;st.cfg=conAspecto(S.cfg);steps=build(st.cfg);st.step=Math.min(S.step,steps.length-1);resetCam();drawMini();drawChips();show('pray');draw()};
 for(const id of['oc','ol','op','dname','dg','dset','intent'])$('#'+id).addEventListener('change',()=>{readForm();save()});
-$('#skins').onclick=e=>{const b=e.target.closest('.skin');if(b)setSkin(b.dataset.skin)};
-$('#skins2').onclick=e=>{const b=e.target.closest('.skin');if(b)setSkin(b.dataset.skin)};
-$('#skinBtn').onclick=()=>{drawSkins();$('#skinDlg').hidden=false;$('#skinOk').focus()};
-$('#skinOk').onclick=()=>{$('#skinDlg').hidden=true};
-$('#skinDlg').onclick=e=>{if(e.target.id==='skinDlg')$('#skinDlg').hidden=true};
+for(const id of['#looks','#looks2']){$(id).onclick=onLook;$(id).onchange=e=>{if('anim'in e.target.dataset){st.cfg.anim=e.target.checked;applyStyle();save()}}}
+$('#skinBtn').onclick=()=>openLooks('rosario');
+$('#letraBtn').onclick=()=>openLooks('letra');
+$('#skinOk').onclick=closeLooks;
+$('#skinDlg').onclick=e=>{if(e.target.id==='skinDlg')closeLooks()};
 $('#next').onclick=()=>go(st.step+1);
 $('#back').onclick=()=>go(st.step-1);
 $('#ros').onclick=()=>go(st.step+1);
+const POPS=[['aaBtn','popA'],['moreBtn','popM']];
+function closePops(){let was=false;for(const[b,p]of POPS){if(!$('#'+p).hidden)was=true;$('#'+p).hidden=true;$('#'+b).setAttribute('aria-expanded','false')}return was}
+for(const[b,p]of POPS)$('#'+b).onclick=()=>{const open=$('#'+p).hidden;closePops();$('#'+p).hidden=!open;$('#'+b).setAttribute('aria-expanded',open)};
+/* Tocar fuera cierra el menú sin avanzar el rosario */
+document.addEventListener('click',e=>{if(!e.target.closest('.pop,#aaBtn,#moreBtn')&&closePops()){e.stopPropagation();e.preventDefault()}},true);
+$('#mini').onclick=e=>{e.stopPropagation();$('#fullT').textContent=$('#psub').textContent;$('#fullSvg').innerHTML=`<svg viewBox="-370 -885 740 1345" aria-hidden="true">${worldSVG()}</svg>`;mark('#fullSvg',WP);$('#full').hidden=false;$('#full').focus()};
+const closeFull=()=>{$('#full').hidden=true;$('#mini').focus({preventScroll:true})};
+$('#full').onclick=closeFull;
+new ResizeObserver(()=>{const b=$('#rosSvg'),w=b.clientWidth,h=b.clientHeight;if(!w||!h||w===rw&&h===rh)return;if(st.screen==='pray'&&steps.length)draw()}).observe($('#rosSvg'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
+addEventListener('pageshow',checkDay);setInterval(checkDay,60000);
 $('#menu').onclick=()=>show('start');
 $('#again').onclick=()=>show('start');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=steps.findIndex(x=>x.sec===b.dataset.sec);if(i>=0)go(i)};
-$('#fsp').onclick=()=>{st.cfg.fs=Math.min(1.5,+(st.cfg.fs+.1).toFixed(1));draw()};
-$('#fsm').onclick=()=>{st.cfg.fs=Math.max(.8,+(st.cfg.fs-.1).toFixed(1));draw()};
-$('#reset').onclick=()=>{$('#dlg').hidden=false;$('#dlgYes').focus()};
+$('#fsp').onclick=()=>setSize(1);
+$('#fsm').onclick=()=>setSize(-1);
+$('#reset').onclick=()=>{closePops();$('#dlg').hidden=false;$('#dlgYes').focus()};
 $('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlgYes').onclick=()=>{$('#dlg').hidden=true;go(0)};
 document.addEventListener('keydown',e=>{
- if(!$('#skinDlg').hidden){if(e.key==='Escape')$('#skinDlg').hidden=true;return}
+ if(!$('#full').hidden){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();closeFull()}return}
+ if(e.key==='Escape'&&closePops())return;
+ if(!$('#skinDlg').hidden){if(e.key==='Escape')closeLooks();return}
  if(!$('#dlg').hidden){if(e.key==='Escape')$('#dlg').hidden=true;return}
  if(st.screen!=='pray'||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
  if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();go(st.step+1)}
@@ -596,11 +836,18 @@ function start(d){
  if(!data){try{data=JSON.parse(localStorage.getItem('rosario.v1')||'null')}catch(e){data=null}}
  if(data){st.cfg={...DEF,...data.cfg};st.S=data.S||null}
  applyStyle();
- if(data&&data.screen==='pray'&&st.S&&st.S.day===dayKey(T)){st.cfg={...DEF,...st.S.cfg,skin:st.cfg.skin};steps=build(st.cfg);st.step=Math.min(st.S.step,steps.length-1);$('#rosSvg').innerHTML=rosSVG('rs');drawChips();show('pray');draw()}
+ if(data&&data.screen==='pray'&&st.S&&st.S.day===dayKey(T)){st.cfg=conAspecto(st.S.cfg);steps=build(st.cfg);st.step=Math.min(st.S.step,steps.length-1);resetCam();drawMini();drawChips();show('pray');draw()}
  else show('start');
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(guardaLetras).catch(()=>{});
+/* Guarda los cinco estilos de letra para usarlos sin internet */
+async function guardaLetras(){
+ const s=navigator.serviceWorker;await s.ready;
+ if(!s.controller)await new Promise(r=>s.addEventListener('controllerchange',r,{once:true}));
+ const css=await(await fetch($('#fuentes').href)).text();
+ await Promise.all([...new Set([...css.matchAll(/\/\* latin \*\/[^}]*?url\(([^)]+)\)/g)].map(m=>m[1]))].map(u=>fetch(u)));
+}
 }
 </script>
 </body>

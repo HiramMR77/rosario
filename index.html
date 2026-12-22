@@ -15,14 +15,16 @@
 <meta name="claude:search" content="Rosario católico interactivo en español que al abrir muestra los misterios que tocan según el día y el tiempo litúrgico. Se reza tocando las cuentas de un rosario dibujado, con el texto completo de cada oración y varios estilos de rosario (madera, perlas con rubí, cristal, plata, cuarzo rosa), contadores de Padres Nuestros, Avemarías y Glorias, Salve y Letanías lauretanas. Las cuentas se dibujan como objetos reales con brillo y sombra sobre un fondo con textura. Incluye rosario por un difunto, elección de misterios y estilos de Adviento, Navidad, Cuaresma, Pascua, Guadalupano y Tiempo ordinario.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fuentes" crossorigin href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital@0;1&family=Dancing+Script:wght@600&family=EB+Garamond:ital@0;1&family=Grenze+Gotisch:wght@500&family=IM+Fell+English:ital@0;1&family=Lora:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<link id="fuentes" crossorigin href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400..700&family=Grenze+Gotisch:wght@400..700&family=IM+Fell+English:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--fs:1}
-:root,[data-font=clasica]{--fh:"IM Fell English",Georgia,serif;--ft:Alegreya,Georgia,serif;--fu:"Alegreya Sans",system-ui,sans-serif}
-[data-font=solemne]{--fh:Marcellus,Georgia,serif;--ft:"EB Garamond",Georgia,serif}
-[data-font=cursiva]{--fh:"Dancing Script",cursive;--ft:Lora,Georgia,serif}
-[data-font=misal]{--fh:"Grenze Gotisch",Georgia,serif;--ft:"Crimson Pro",Georgia,serif}
-[data-font=facil]{--fh:"Atkinson Hyperlegible",Verdana,sans-serif;--ft:"Atkinson Hyperlegible",Verdana,sans-serif;--fu:"Atkinson Hyperlegible",Verdana,sans-serif}
+/* Cada estilo es una sola letra para toda la app; --aj iguala su tamaño visible */
+:root,[data-font=clasica]{--fh:"IM Fell English",Georgia,serif;--ft:"IM Fell English",Georgia,serif;--fu:"IM Fell English",Georgia,serif;--aj:0.43}
+[data-font=solemne]{--fh:Marcellus,Georgia,serif;--ft:Marcellus,Georgia,serif;--fu:Marcellus,Georgia,serif;--aj:.42}
+[data-font=cursiva]{--fh:"Dancing Script",cursive;--ft:"Dancing Script",cursive;--fu:"Dancing Script",cursive;--aj:.43}
+[data-font=misal]{--fh:"Grenze Gotisch",Georgia,serif;--ft:"Grenze Gotisch",Georgia,serif;--fu:"Grenze Gotisch",Georgia,serif;--aj:.5}
+[data-font=facil]{--fh:"Atkinson Hyperlegible",Verdana,sans-serif;--ft:"Atkinson Hyperlegible",Verdana,sans-serif;--fu:"Atkinson Hyperlegible",Verdana,sans-serif;--aj:0.47}
+:root,:root body,[data-font]{font-family:var(--fu);font-size-adjust:var(--aj);font-synthesis-weight:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -162,7 +164,7 @@ select option{background:var(--bg);color:var(--ink)}
 .card{grid-area:card;overflow:auto;margin:4px max(12px,2vw) 0;background:var(--panel);border-radius:8px;padding:14px clamp(16px,3.4vw,34px);box-shadow:inset 0 0 0 1px var(--rule),0 20px 40px -24px rgba(0,0,0,.6);-webkit-overflow-scrolling:touch}
 .txt{font-family:var(--ft);font-size:calc(clamp(19px,2.2vw,23px)*var(--fs));line-height:1.42;max-width:38em}
 .txt p{margin:0 0 .5em}.txt p:last-child{margin:0}
-.who{margin-right:.45em;font-family:var(--fu);font-size:14px;font-weight:700;color:var(--mut)}
+.who{margin-right:.4em;font-family:var(--ft);font-size:1.1em;font-style:normal;font-weight:700;color:var(--rule)}
 .resp{font-style:italic}
 .extra{font-family:var(--fu);font-size:calc(16px*var(--fs));color:var(--mut);margin:0 0 12px}
 .mist{font-size:calc(clamp(26px,3.8vw,38px)*var(--fs));font-family:var(--fh);line-height:1.12;margin:2px 0 10px}
@@ -174,7 +176,6 @@ select option{background:var(--bg);color:var(--ink)}
 @media(max-width:520px){.lit li{grid-template-columns:minmax(0,1fr)}.lit .r{padding-left:1em}}
 @media(max-width:899px){.card{padding:10px 16px}.txt{line-height:1.36}.card .extra{font-size:calc(15px*var(--fs));line-height:1.3;margin:0 0 4px}}
 @media(max-width:385px){.txt{font-size:calc(18px*var(--fs))}}
-@media(max-width:899px){[data-font=cursiva] .txt{font-size:calc(17px*var(--fs))}}
 .chips{grid-area:chips;display:flex;gap:6px;overflow-x:auto;padding:10px max(12px,2vw) 2px;scrollbar-width:none}
 .chips button{flex:none;min-height:40px;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
 .chips button.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
@@ -219,6 +220,45 @@ select option{background:var(--bg);color:var(--ink)}
 .dlg .ok{border:0;background:var(--acc);color:var(--accInk)}
 [hidden]{display:none!important}
 @media(min-width:760px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding-top:40px}.pic{order:2}.pic svg{max-height:70vh;max-width:420px}}
+/* ===== Cristal ===== */
+[data-style]{--hi:rgba(255,255,255,.62);--hi2:rgba(255,255,255,.3);--sheen:rgba(255,255,255,.17);--tint:color-mix(in srgb,var(--bg) 46%,transparent);--tint2:color-mix(in srgb,var(--bg) 70%,transparent);--bf:blur(13px) saturate(1.7) brightness(.86);--line:color-mix(in srgb,var(--ink) 20%,transparent);--sub:rgba(255,255,255,.07);--drop:rgba(0,0,0,.42)}
+[data-style][data-style=clasico],[data-style][data-style=pascua]{--hi:light-dark(#fff,rgba(255,255,255,.62));--hi2:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.3));--sheen:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.17));--sub:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.07));--drop:light-dark(rgba(70,60,40,.28),rgba(0,0,0,.42));--bf:blur(13px) saturate(1.6)}
+.card,.box,.ib,.chips,.bar button,.pop,.cont,#skinDlg>div,#dlg>div{border:0;background:linear-gradient(135deg,var(--sheen),transparent 38%,transparent 66%,color-mix(in srgb,var(--sheen) 55%,transparent)),var(--tint);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:inset 1.4px 1.4px 1px -.6px var(--hi),inset -1.4px -1.4px 1px -.6px var(--hi2),inset 0 0 0 .6px var(--sub),inset 0 0 18px var(--sub),0 12px 28px -12px var(--drop)}
+.pop,#skinDlg>div,#dlg>div{background:linear-gradient(135deg,var(--sheen),transparent 34%),var(--tint2);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
+.card{border-radius:26px;position:relative}
+.box{border-radius:28px}.cont{border-radius:24px}.pop{border-radius:24px}.pop button{border-radius:17px}
+#skinDlg>div,#dlg>div{border-radius:32px}
+.dlg{background:rgba(0,0,0,.34)}
+#full{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+.ib,.bar .back,.bar .next,.big,.ghost,.cont button,.dlg .row button{border-radius:999px}
+/* Botón principal: cristal teñido */
+.big,.bar .next,.cont button,.dlg .ok{border:0;color:var(--accInk);background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 46%,rgba(255,255,255,.16)),color-mix(in srgb,var(--acc) 90%,transparent);box-shadow:inset 1.4px 1.6px 1px -.6px rgba(255,255,255,.9),inset -1.4px -1.4px 1px -.6px rgba(255,255,255,.5),0 12px 26px -12px color-mix(in srgb,var(--acc) 70%,#000)}
+[data-style=clasico] :is(.big,.next,.ok,.cont button),[data-style=pascua] :is(.big,.next,.ok,.cont button){background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 50%,rgba(255,255,255,.08)),color-mix(in srgb,var(--acc) 94%,transparent)}
+/* Barra de misterios: una sola cápsula */
+.chips{position:relative;margin:10px max(12px,2vw) 0;padding:4px;border-radius:999px;gap:2px}
+.chips button{border:0;min-height:40px}
+.chips button.on{background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 55%),color-mix(in srgb,var(--acc) 90%,transparent);box-shadow:inset 1px 1px 1px -.4px var(--hi)}
+.bar{position:relative}.lock{overflow:hidden}
+.tabs{gap:2px;padding:4px;border-radius:999px;background:var(--sub);box-shadow:inset 0 1px 3px var(--drop),inset 0 0 0 .6px var(--line)}
+.tabs button{border:0;border-radius:999px;min-height:42px}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 55%),var(--acc);box-shadow:inset 1px 1px 1px -.4px var(--hi)}
+.skin,.pick{border:0;border-radius:20px;background-color:var(--sub);box-shadow:inset 1.2px 1.2px 1px -.7px var(--hi),inset -1.2px -1.2px 1px -.7px var(--hi2),inset 0 0 0 .6px var(--line)}
+.skin.on,.pick.today{box-shadow:inset 0 0 0 2px var(--rule),inset 2.6px 2.6px 1px -1px var(--hi)}
+.ghost,.tam button,input[type=text],select{border:0;background:var(--sub);box-shadow:inset 1px 1px 1px -.5px var(--hi2),inset 0 0 0 .8px var(--line)}
+input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA button{border-radius:999px}#popA button{border:0;background:var(--sub);box-shadow:inset 1px 1px 1px -.5px var(--hi2),inset 0 0 0 .8px var(--line)}
+#skinDlg .row{background:none;pointer-events:none;bottom:-10px;margin:14px 0 0;padding:0}#skinDlg .row button{pointer-events:auto;min-width:120px;background-color:var(--acc)}
+/* Al tocar, el cristal cede un poco */
+.ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button{transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .2s}
+:is(.ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button):active{transform:scale(.955);filter:brightness(1.14)}
+#bg .suelo::after{background:linear-gradient(var(--g2),color-mix(in srgb,var(--bg) 45%,var(--glow)) 26vh,var(--g1) 60vh)}
+/* El rosario sigue por debajo del cristal */
+.ros{overflow:visible;clip-path:inset(0 0 -340px 0)}
+#rosSvg{bottom:-340px;--m:linear-gradient(transparent,#000 10px)}
+#rosSvg svg{overflow:visible}
+@media(min-width:900px){.chips{margin:10px max(16px,3vw) 0 0;padding:4px;justify-self:start;max-width:calc(100% - max(16px,3vw))}.ros{clip-path:inset(0 0 -110px 0)}#rosSvg{bottom:-110px}}
+@media(prefers-reduced-motion:reduce){.ib,.big,.bar button,.chips button,.skin,.pick{transition:none}}
+@media(prefers-reduced-transparency:reduce){[data-style]{--tint:var(--bg);--tint2:var(--bg);--sheen:transparent}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-style]{--tint:color-mix(in srgb,var(--bg) 88%,transparent);--tint2:var(--bg)}}
 </style>
 </head>
 <body data-style="clasico">
@@ -585,10 +625,10 @@ let cam=null,camV='',world=false,raf=0,rw=0,rh=0;
 function resetCam(){cancelAnimationFrame(raf);world=false;cam=null;camV=''}
 function setCam(c,w,h){cam=c;const g=$('#rosSvg .cam');g&&g.setAttribute('transform',`translate(${f1(w/2)} ${f1(h/2)}) scale(${c.k.toFixed(4)}) translate(${(-c.x).toFixed(2)} ${(-c.y).toFixed(2)})`)}
 function look(v){
- const box=$('#rosSvg'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const box=$('#rosSvg'),w=$('#ros').clientWidth,h=$('#ros').clientHeight;if(!w||!h)return;
  if(!world){box.innerHTML=`<svg aria-hidden="true">${worldSVG()}</svg>`;world=true;if(cam)setCam(cam,w,h)}
  const resized=w!==rw||h!==rh,moved=v!==camV,svg=box.firstElementChild;
- svg.setAttribute('viewBox',`0 0 ${w} ${h}`);rw=w;rh=h;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';rw=w;rh=h;
  const near=new Set(idsOf(v));for(const e of box.querySelectorAll('[data-b]'))e.classList.toggle('far',!near.has(e.dataset.b));
  if(!moved&&!resized){if(!svg.classList.contains('fly'))setCam(cam,w,h);return}
  const to=frame(v,w,h),lab=$('#lab'),end=()=>{svg.classList.remove('fly');lab.classList.remove('off')};
@@ -629,7 +669,7 @@ function art(style){
 /* Interfaz */
 const fmtDate=t=>`${DIAS[t.getDay()]} ${t.getDate()} de ${MESES[t.getMonth()]}`;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const FONTS={clasica:['Clásica','Como libro antiguo'],solemne:['Solemne','Romana y elegante'],cursiva:['Cursiva','Títulos como a mano'],misal:['Misal antiguo','Títulos góticos'],facil:['Lectura fácil','Clara y muy legible']};
+const FONTS={clasica:['Clásica','Como libro antiguo'],solemne:['Solemne','Romana y elegante'],cursiva:['Cursiva','Como escrita a mano'],misal:['Misal antiguo','Gótica de libro viejo'],facil:['Lectura fácil','Clara y muy legible']};
 const FONDOS={adviento:'Adviento',navidad:'Navidad',cuaresma:'Cuaresma',santa:'Semana Santa',pascua:'Pascua',pentecostes:'Pentecostés',ordinario:'Tiempo ordinario',mariano:'Mariano',guadalupe:'Guadalupano',difuntos:'Fieles Difuntos',clasico:'Clásico'};
 function styleNow(){return st.cfg.style!=='auto'?st.cfg.style:st.screen==='pray'&&st.cfg.mode==='difunto'?'difuntos':autoStyle(SEA,T)}
 /* Paisaje de cada tiempo */
@@ -809,7 +849,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pop,#aaBtn,#moreBtn
 $('#mini').onclick=e=>{e.stopPropagation();$('#fullT').textContent=$('#psub').textContent;$('#fullSvg').innerHTML=`<svg viewBox="-370 -885 740 1345" aria-hidden="true">${worldSVG()}</svg>`;mark('#fullSvg',WP);$('#full').hidden=false;$('#full').focus()};
 const closeFull=()=>{$('#full').hidden=true;$('#mini').focus({preventScroll:true})};
 $('#full').onclick=closeFull;
-new ResizeObserver(()=>{const b=$('#rosSvg'),w=b.clientWidth,h=b.clientHeight;if(!w||!h||w===rw&&h===rh)return;if(st.screen==='pray'&&steps.length)draw()}).observe($('#rosSvg'));
+new ResizeObserver(()=>{const b=$('#ros'),w=b.clientWidth,h=b.clientHeight;if(!w||!h||w===rw&&h===rh)return;if(st.screen==='pray'&&steps.length)draw()}).observe($('#ros'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
 addEventListener('pageshow',checkDay);setInterval(checkDay,60000);
 $('#menu').onclick=()=>show('start');

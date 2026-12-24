@@ -661,25 +661,27 @@ function worldSVG(){
 const viewOf=sec=>sec[0]==='m'?sec:'colgante';
 const idsOf=v=>v==='colgante'?['medal','p5','p4','p3','p2','p1','cruz']:Object.keys(WP).filter(k=>k.startsWith(`d${v[1]-1}b`)).concat(v==='m1'?'medal':'L'+(v[1]-1),v==='m5'?'medal':'L'+v[1]);
 /* Encuadre de cada tramo y lugar de su letrero */
-function frame(v,w,h){
+function frame(v,w,h,bead){
  const W=Math.min(w,Math.max(440,h*1.2)),m=(w-W)/2,all=v==='todo',P=(all?Object.keys(WP):idsOf(v)).map(k=>WP[k]);
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y,,t]of P){const a=t==='c'?55:t==='s'?WR:WL+3,b=t==='c'?92:a+(t==='m'?5:0);x0=Math.min(x0,x-a);x1=Math.max(x1,x+a);y0=Math.min(y0,y-b);y1=Math.max(y1,y+b)}
- const top=v==='m3',k=Math.min((h-(top?118:18))/(y1-y0),(W-18)/(x1-x0),1.5),bw=(x1-x0)*k,bh=(y1-y0)*k,g=9;
- const side={m1:1,m2:0,m3:.5,m4:1,m5:0,colgante:.16,todo:.5}[v],px=m+g+(W-2*g-bw)*side;
+ /* En el 2.º y el 4.º la decena va de pie: se acerca más y la vista sigue a la cuenta actual */
+ const lado=v==='m2'||v==='m4',top=v==='m3',k=lado?Math.min((h-18)/(y1-y0)*1.4,W*.34/(x1-x0),2):Math.min((h-(top?118:18))/(y1-y0),(W-18)/(x1-x0),1.5),bw=(x1-x0)*k,bh=(y1-y0)*k,g=9;
+ const side={m1:1,m2:0,m3:.5,m4:1,m5:0,colgante:.16,todo:.5}[v],px=lado?m+W*(v==='m2'?.34:.66)-bw/2:m+g+(W-2*g-bw)*side;
  const py=top?Math.max(h<230?14:30,(h-bh-(h<230?74:120))/2):(h-bh)/2;
  const c={k,x:x0+(w/2-px)/k,y:y0+(h/2-py)/k};
+ if(lado&&WP[bead]){c.x=WP[bead][0]+(w/2-m-W*(v==='m2'?.37:.63))/k;if(bh>h-18){const a=y0+(h/2-g)/k,b=y1-(h/2-g)/k;c.y=Math.max(a,Math.min(b,WP[bead][1]))}}
  const box=(l,r,y,s='')=>c.lab=`left:${f1(l)}px;width:${f1(r-l)}px;top:${f1(y)}px;transform:translateY(-50%);${s}`;
  /* El letrero nunca pisa el lado opuesto del rosario */
  const X=x=>(x-c.x)*k+w/2,R=Math.min(m+W-10,v==='m2'?X(290):1e9),Lf=Math.max(m+10,v==='m4'?X(-290):0),sm=h<250;
  if(v==='m1')box(Lf,px+bw-100*k,py+bh*.72);
  else if(v==='m5')box(px+100*k,R,py+bh*.72);
- else if(v==='m2')box(px+bw-(sm?0:20)*k,R,h*(sm?.47:.53));
- else if(v==='m4')box(Lf,px+(sm?0:20)*k,h*(sm?.47:.53));
+ else if(v==='m2')box(m+W*.37+34*k,R,h*(sm?.5:.53));
+ else if(v==='m4')box(Lf,m+W*.63-34*k,h*(sm?.5:.53));
  else if(top)box(px+bw*.2,px+bw*.8,py+Math.max(bh*.62,60)+(sm?32:58));
  else if(!all)box(px+bw/2+62*k,R,h*.5,'text-align:left');
  return c;
 }
-let cam=null,camV='',world=false,raf=0,rw=0,rh=0;
+let cam=null,dst=null,camV='',world=false,raf=0,rw=0,rh=0;
 function resetCam(){cancelAnimationFrame(raf);world=false;cam=null;camV=''}
 function setCam(c,w,h){cam=c;const g=$('#rosSvg .cam');g&&g.setAttribute('transform',`translate(${f1(w/2)} ${f1(h/2)}) scale(${c.k.toFixed(4)}) translate(${(-c.x).toFixed(2)} ${(-c.y).toFixed(2)})`)}
 function look(v){
@@ -688,10 +690,16 @@ function look(v){
  const resized=w!==rw||h!==rh,moved=v!==camV,svg=box.firstElementChild;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';rw=w;rh=h;
  const near=new Set(idsOf(v));for(const e of box.querySelectorAll('[data-b]'))e.classList.toggle('far',!near.has(e.dataset.b));
- if(!moved&&!resized){if(!svg.classList.contains('fly'))setCam(cam,w,h);return}
- const to=frame(v,w,h),lab=$('#lab'),end=()=>{svg.classList.remove('fly');lab.classList.remove('off')};
- cancelAnimationFrame(raf);camV=v;lab.style.cssText=to.lab;$('#mini').classList.toggle('izq',v==='m4'||v==='m5');
- if(!moved||matchMedia('(prefers-reduced-motion:reduce)').matches){setCam(to,w,h);end();return}
+ const to=frame(v,w,h,steps[st.step].bead),lab=$('#lab'),end=()=>{svg.classList.remove('fly');lab.classList.remove('off')};
+ if(!moved&&!resized&&dst&&Math.hypot(dst.x-to.x,dst.y-to.y)<.5){if(!svg.classList.contains('fly'))setCam(cam,w,h);return}
+ cancelAnimationFrame(raf);camV=v;dst=to;lab.style.cssText=to.lab;$('#mini').classList.toggle('izq',v==='m4'||v==='m5');
+ if(resized&&!moved||matchMedia('(prefers-reduced-motion:reduce)').matches){setCam(to,w,h);end();return}
+ if(!moved){
+  /* Misma decena: solo acompaña a la cuenta */
+  const a=cam,d=svg.classList.contains('fly')?900:380;let s0=0;
+  const paso=now=>{s0=s0||now;const t=Math.min(1,(now-s0)/d),e=1-(1-t)**3;setCam({x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e,k:a.k+(to.k-a.k)*e},w,h);if(t>.6)lab.classList.remove('off');if(t<1)raf=requestAnimationFrame(paso);else end()};
+  raf=requestAnimationFrame(paso);return
+ }
  const from=cam||frame('todo',w,h),far=frame('todo',w,h).k,mid=Math.min(1,far*1.7/Math.sqrt(from.k*to.k)),dur=cam?1700:1300,ini=cam;
  svg.classList.add('fly');lab.classList.add('off');setCam(from,w,h);let t0=0;
  /* Sube, avanza y baja: la escala se aleja a la mitad del camino */

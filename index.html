@@ -217,6 +217,10 @@ select option{background:var(--bg);color:var(--ink)}
 .dlg .ok{border:0;background:var(--acc);color:var(--accInk)}
 [hidden]{display:none!important}
 @media(min-width:760px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding-top:40px}.pic{order:2}.pic svg{max-height:70vh;max-width:420px}}
+/* Sin zoom al tocar dos veces rápido; al rezar tampoco con dos dedos (para eso está Aa) */
+*,*::before,*::after{touch-action:manipulation}
+.lock,.lock *{touch-action:pan-x pan-y}
+.ptop,.bar,.chips,.tabs,.fila,.skins,.picks{-webkit-user-select:none;user-select:none}
 /* ===== Cristal ===== */
 [data-style]{--hi:rgba(255,255,255,.62);--hi2:rgba(255,255,255,.3);--sheen:rgba(255,255,255,.17);--tint:color-mix(in srgb,var(--bg) 46%,transparent);--tint2:color-mix(in srgb,var(--bg) 70%,transparent);--bf:blur(13px) saturate(1.7) brightness(.86);--line:color-mix(in srgb,var(--ink) 20%,transparent);--sub:rgba(255,255,255,.07);--drop:rgba(0,0,0,.42)}
 [data-style][data-style=clasico],[data-style][data-style=pascua]{--hi:light-dark(#fff,rgba(255,255,255,.62));--hi2:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.3));--sheen:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.17));--sub:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.07));--drop:light-dark(rgba(70,60,40,.28),rgba(0,0,0,.42));--bf:blur(13px) saturate(1.6)}
@@ -854,6 +858,9 @@ let latest=null;
 window.claude?.hot?.snapshot?.(()=>latest);
 
 /* Eventos */
+/* iPhone: evita que la pantalla se quede acercada mientras se reza */
+document.addEventListener('gesturestart',e=>{if(st.screen==='pray')e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>{if(!e.target.closest('input'))e.preventDefault()});
 $('#go').onclick=()=>ask('dia',SET_HOY,$('#go'));
 $('#prepGo').onclick=()=>{$('#prep').hidden=true;begin(pend.mode,pend.set)};
 $('#prepNo').onclick=closePrep;

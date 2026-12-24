@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3b38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -55,15 +55,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 main,.dlg{position:relative;z-index:1}
 /* Paletas por tiempo litúrgico */
 [data-style]{--g1:color-mix(in srgb,var(--bg) 78%,#000);--g2:color-mix(in srgb,var(--bg) 58%,#000);--mo:var(--rule)}
-body,[data-style=clasico]{--bg:light-dark(#f7f8fb,#0e1830);--glow:light-dark(#ffffff,#1f3566);--ink:light-dark(#18213a,#eef2fa);--mut:light-dark(#525d78,#aab6d2);--panel:light-dark(#ffffff,#15224199);--rule:light-dark(#b38a2e,#d7b25a);--line:light-dark(#d8deea,#2d3d63);--acc:light-dark(#1f3f8f,#d7b25a);--accInk:light-dark(#ffffff,#0e1830);--grain:.06}
-[data-style=guadalupe]{--bg:#0b3b38;--glow:#16605a;--ink:#f6efdc;--mut:#bcd3c9;--panel:#0d4743cc;--rule:#d9b04f;--line:#2a6a63;--acc:#d9b04f;--accInk:#0b2e2b}
+body,[data-style=clasico]{--bg:light-dark(#f7f8fb,#0e1830);--glow:light-dark(#ffffff,#1f3566);--ink:light-dark(#18213a,#eef2fa);--mut:light-dark(#525d78,#aab6d2);--panel:light-dark(#ffffff,#15224199);--rule:light-dark(#8a6414,#d7b25a);--line:light-dark(#d8deea,#2d3d63);--acc:light-dark(#1f3f8f,#d7b25a);--accInk:light-dark(#ffffff,#0e1830);--grain:.06}
+[data-style=guadalupe]{--bg:#0b3b38;--glow:#134f4a;--ink:#f6efdc;--mut:#bcd3c9;--panel:#0d4743cc;--rule:#d9b04f;--line:#2a6a63;--acc:#d9b04f;--accInk:#0b2e2b}
 [data-style=navidad]{--bg:#4c0d18;--glow:#7d1d2c;--ink:#fbf1e2;--mut:#ecc9b7;--panel:#5d1220cc;--rule:#deb35a;--line:#7b2a37;--acc:#deb35a;--accInk:#3a0710}
 [data-style=adviento]{--bg:#24163f;--glow:#432c70;--ink:#f6f1ff;--mut:#cbbfe6;--panel:#2f1d52cc;--rule:#e9a9c6;--line:#4a3876;--acc:#e9a9c6;--accInk:#24163f}
 [data-style=cuaresma]{--bg:#29152f;--glow:#4a2753;--ink:#f6eef7;--mut:#d2c0d6;--panel:#36193ecc;--rule:#cfa964;--line:#523259;--acc:#cfa964;--accInk:#29152f}
-[data-style=pascua]{--bg:light-dark(#fbfaf5,#1a1810);--glow:light-dark(#ffffff,#3a3420);--ink:light-dark(#2a2416,#f8f0dc);--mut:light-dark(#6c6146,#d4c8a6);--panel:light-dark(#ffffffd9,#26221799);--rule:light-dark(#b8892a,#e3bd5c);--line:light-dark(#e8dfc6,#3e3726);--acc:light-dark(#9c6f12,#e3bd5c);--accInk:light-dark(#ffffff,#1a1810);--grain:.06}
-[data-style=pentecostes]{--bg:#5a1208;--glow:#b5431a;--ink:#fff3e4;--mut:#f0c8ae;--panel:#5f150acc;--rule:#ffc24d;--line:#8a3219;--acc:#ffc24d;--accInk:#4a0d05}
+[data-style=pascua]{--bg:light-dark(#fbfaf5,#1a1810);--glow:light-dark(#ffffff,#3a3420);--ink:light-dark(#2a2416,#f8f0dc);--mut:light-dark(#6c6146,#d4c8a6);--panel:light-dark(#ffffffd9,#26221799);--rule:light-dark(#8a6210,#e3bd5c);--line:light-dark(#e8dfc6,#3e3726);--acc:light-dark(#916610,#e3bd5c);--accInk:light-dark(#ffffff,#1a1810);--grain:.06}
+[data-style=pentecostes]{--bg:#5a1208;--glow:#8f3210;--ink:#fff3e4;--mut:#f0c8ae;--panel:#5f150acc;--rule:#ffc24d;--line:#8a3219;--acc:#ffc24d;--accInk:#4a0d05}
 [data-style=santa]{--bg:#2a0810;--glow:#64141f;--ink:#f8ecec;--mut:#d9b9bc;--panel:#380c16cc;--rule:#d8a24e;--line:#5c2230;--acc:#d8a24e;--accInk:#2a0810}
-[data-style=mariano]{--bg:#0d2350;--glow:#2a56a8;--ink:#f2f6ff;--mut:#b9caea;--panel:#143069cc;--rule:#f0cf7a;--line:#2c4c8c;--acc:#f0cf7a;--accInk:#0d2350}
+[data-style=mariano]{--bg:#0d2350;--glow:#234a94;--ink:#f2f6ff;--mut:#b9caea;--panel:#143069cc;--rule:#f0cf7a;--line:#2c4c8c;--acc:#f0cf7a;--accInk:#0d2350}
 [data-style=difuntos]{--bg:#14121e;--glow:#4a3024;--ink:#f6f0e6;--mut:#c9bfb4;--panel:#1f1c2bcc;--rule:#f39a2e;--line:#403950;--acc:#f39a2e;--accInk:#1a1208}
 [data-style=ordinario]{--bg:#10362a;--glow:#1f5a45;--ink:#eef6f0;--mut:#b6d3c3;--panel:#154434cc;--rule:#e6c66f;--line:#2b5d4b;--acc:#e6c66f;--accInk:#10362a}
 
@@ -77,16 +77,15 @@ button{cursor:pointer}
 #start{padding-bottom:56px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:center;padding-top:14px}
 .pic{display:flex;justify-content:center;position:relative}
-.pic svg{width:100%;max-width:340px;height:auto;max-height:44vh}
+.pic svg{width:100%;max-width:340px;height:auto;max-height:34vh}
 .hero h1{font-size:clamp(46px,7vw,76px)}
 .when{font-size:19px;color:var(--mut);margin:10px 0 2px}
 .today{font-family:var(--fh);font-size:clamp(25px,3.2vw,32px);margin:14px 0 2px;line-height:1.15}
 .note{color:var(--mut);margin:6px 0;font-size:17px}
-ol.mys{margin:12px 0 22px;padding:0;list-style:none;counter-reset:m;font-family:var(--ft);font-size:18px}
+ol.mys{margin:22px 0 0;padding:0;list-style:none;counter-reset:m;font-family:var(--ft);font-size:18px}
 ol.mys li{counter-increment:m;display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:5px 0;border-bottom:1px solid var(--line)}
 ol.mys li::before{content:counter(m);font-family:var(--fh);color:var(--rule);font-size:20px;line-height:1.3}
 .big{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:58px;border:0;border-radius:14px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:19px;padding:12px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -12px rgba(0,0,0,.7)}
-.big:active{transform:translateY(1px)}
 .ghost{min-height:46px;border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:8px 16px;font-weight:700}
 .cont{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;margin:0 0 14px;max-width:420px}
 .cont p{margin:0;flex:1 1 200px;font-size:16px}
@@ -134,7 +133,7 @@ select option{background:var(--bg);color:var(--ink)}
 .ib{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:10px;font-weight:700;padding:0 8px}
 .pop{position:absolute;right:max(14px,3vw);top:58px;background:var(--bg);border-radius:12px;padding:8px;box-shadow:inset 0 0 0 1px var(--rule),0 16px 34px -10px rgba(0,0,0,.75);display:grid;gap:6px}
 .pop button{min-height:48px;min-width:64px;border:0;border-radius:8px;background:transparent;font-weight:700;padding:8px 16px;text-align:left}
-.pop button:hover{background:color-mix(in srgb,var(--rule) 18%,transparent)}
+@media(hover:hover) and (pointer:fine){.pop button:hover{background:color-mix(in srgb,var(--rule) 18%,transparent)}}
 #popA{grid-auto-flow:column}#popA button{text-align:center;font-size:19px;border:1.5px solid var(--line)}
 .ros{grid-area:ros;position:relative;min-height:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #rosSvg{position:absolute;inset:0;--m:linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
@@ -258,8 +257,8 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
 .tabs{grid-template-columns:repeat(2,1fr)!important}
 #skinDlg .row{background:none;pointer-events:none;bottom:-10px;margin:14px 0 0;padding:0}#skinDlg .row button{pointer-events:auto;min-width:120px;background-color:var(--acc)}
 /* Al tocar, el cristal cede un poco */
-.ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button{transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .2s}
-:is(.ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button):active{transform:scale(.955);filter:brightness(1.14)}
+.ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button{transition:transform .14s var(--sale),filter .14s}
+:is(.ib,.big,.bar button,.chips button,.skin,.pick,.tabs button,.pop button,.dlg .row button):active{transform:scale(.97);filter:brightness(1.12)}
 #bg .suelo::after{background:linear-gradient(var(--g2),color-mix(in srgb,var(--bg) 45%,var(--glow)) 26vh,var(--g1) 60vh)}
 /* El rosario sigue por debajo del cristal */
 .ros{overflow:visible;clip-path:inset(0 0 -340px 0)}
@@ -269,6 +268,49 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
 @media(prefers-reduced-motion:reduce){.ib,.big,.bar button,.chips button,.skin,.pick{transition:none}}
 @media(prefers-reduced-transparency:reduce){[data-style]{--tint:var(--bg);--tint2:var(--bg);--sheen:transparent}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-style]{--tint:color-mix(in srgb,var(--bg) 88%,transparent);--tint2:var(--bg)}}
+/* ===== Pulido ===== */
+:root{--sale:cubic-bezier(.23,1,.32,1);--hoja:cubic-bezier(.32,.72,0,1);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lock{overscroll-behavior:none}
+button,.tog{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+::selection{background:color-mix(in srgb,var(--acc) 45%,transparent)}
+input{caret-color:var(--acc)}::placeholder{color:var(--mut);opacity:1}
+h1,h2,h3,.today,.when{text-wrap:balance}.txt p,.box p{text-wrap:pretty}
+#num,.pct,.tot b{font-variant-numeric:tabular-nums}
+.ic{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pick{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.pick.today{margin:0;font-family:inherit;font-size:inherit;line-height:1.2}
+#go{margin-top:18px}
+#prep .row{bottom:-14px;margin:12px -20px -14px;padding:16px 20px 14px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 92%,transparent) 34%)}
+/* El dibujo del fondo no compite con el número de la cuenta */
+.lab{text-shadow:0 0 5px var(--bg),0 0 14px var(--bg)}
+/* Interruptores */
+.tog{cursor:pointer}.tog span{flex:1}
+.tog input{-webkit-appearance:none;appearance:none;order:2;position:relative;width:52px;height:32px;margin:0;border-radius:999px;cursor:pointer;background:var(--sub);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 55%,transparent);transition:background-color .18s,box-shadow .18s}
+.tog input::before{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--sale),background-color .18s}
+.tog input:checked{background:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.tog input:checked::before{transform:translateX(20px);background:var(--accInk)}
+select{-webkit-appearance:none;appearance:none;padding-right:42px;background:linear-gradient(45deg,transparent 50%,var(--mut) 50%) calc(100% - 23px) 52%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--mut) 50%) calc(100% - 16px) 52%/7px 7px no-repeat,var(--sub)}
+/* Orillas seguras del celular */
+#start{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+.wrap{padding-left:max(18px,4vw,env(safe-area-inset-left,0px));padding-right:max(18px,4vw,env(safe-area-inset-right,0px))}
+.ptop{padding-top:calc(8px + env(safe-area-inset-top,0px))}.pop{top:calc(58px + env(safe-area-inset-top,0px))}
+/* Ventanas: entran desde donde se abren y salen más rápido */
+[hidden]{pointer-events:none}
+.pop{transform-origin:100% 0;transition:opacity .16s var(--sale),transform .16s var(--sale),display .16s allow-discrete}
+.pop[hidden]{opacity:0;transform:scale(.95);transition-duration:.1s}
+.dlg{transition:background-color .2s,opacity .2s,display .2s allow-discrete}
+.dlg>div{transition:opacity .2s var(--sale),transform .2s var(--sale)}
+.dlg[hidden]{background-color:transparent}.dlg[hidden]>div{opacity:0;transform:scale(.97)}
+#full[hidden]{opacity:0}
+#prep>div{transition:transform .4s var(--hoja),opacity .2s}
+#prep[hidden]>div{opacity:0;transform:translateY(60px);transition-duration:.2s}
+@starting-style{
+ .pop:not([hidden]){opacity:0;transform:scale(.95)}
+ .dlg:not([hidden]){background-color:transparent}.dlg:not([hidden])>div{opacity:0;transform:scale(.97)}
+ #full:not([hidden]){opacity:0}
+ #prep:not([hidden])>div{opacity:1;transform:translateY(100%)}
+}
+@media(prefers-reduced-motion:reduce){.pop,.pop[hidden],.dlg>div,.dlg[hidden]>div,#prep>div,#prep[hidden]>div{transform:none!important}.tog input::before{transition:none}}
 </style>
 </head>
 <body data-style="clasico">
@@ -284,10 +326,10 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
     <p class="when" id="season"></p>
     <p class="today" id="todayline">Hoy tocan los misterios del día</p>
     <p class="note" id="special"></p>
-    <ol class="mys" id="mys"></ol>
     <div class="cont" id="cont" hidden><p id="contTxt">Tienes un rosario a medias.</p><button id="contBtn" type="button">Continuar</button></div>
     <button class="big" id="go" type="button">Rezar el rosario de hoy</button>
     <p class="note" id="sunnote" hidden></p>
+    <ol class="mys" id="mys"></ol>
    </div>
   </div>
 
@@ -318,10 +360,10 @@ input[type=text],select{border-radius:16px;padding:8px 14px}.tam button,#popA bu
 
 <main id="pray" hidden>
  <div class="ptop">
-  <button class="ib" id="menu" type="button" aria-label="Volver al inicio">‹</button>
+  <button class="ib" id="menu" type="button" aria-label="Volver al inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
   <span id="psub"></span>
   <button class="ib" id="aaBtn" type="button" aria-label="Tamaño de letra" aria-expanded="false" aria-controls="popA">Aa</button>
-  <button class="ib" id="moreBtn" type="button" aria-label="Más opciones" aria-expanded="false" aria-controls="popM">⋯</button>
+  <button class="ib" id="moreBtn" type="button" aria-label="Más opciones" aria-expanded="false" aria-controls="popM"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/></svg></button>
   <div id="ptitle">Misterios</div>
   <div class="pop" id="popA" hidden><button id="fsm" type="button" aria-label="Letra más chica">A−</button><button id="fsp" type="button" aria-label="Letra más grande">A+</button><button id="letraBtn" type="button">Estilo</button></div>
   <div class="pop" id="popM" hidden><button id="skinBtn" type="button">Rosario y letra</button><button id="animBtn" type="button"></button><button id="reset" type="button">Reiniciar</button></div>
@@ -765,7 +807,7 @@ function onLook(e){
  else if(d.fuente){st.cfg.font=d.fuente;applyStyle();markLooks();save()}
 }
 function openLooks(t){closePops();tab=t;$('#skinDlg').hidden=false;drawLooks();$('#skinDlg>div').scrollTop=0;$('#skinOk').focus({preventScroll:true})}
-const closeLooks=()=>{$('#skinDlg').hidden=true;$('#looks2').innerHTML=''};
+const closeLooks=()=>{$('#skinDlg').hidden=true};
 /* Antes de rezar: rosario, letra y oraciones */
 let pend=null;
 function ask(mode,set,from){
